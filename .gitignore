@@ -1,0 +1,6 @@
+__pycache__/
+data/feedback.db
+.venv/
+data/feedback_dataset.csv
+.pytest_cache/
+.claude/

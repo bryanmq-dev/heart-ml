@@ -1,0 +1,93 @@
+# heart-ml
+
+Clasificador de presencia de enfermedad cardíaca (dataset Heart Failure Prediction, 918 registros, 11 variables) con un árbol de decisión de profundidad 4 elegido para ser explicable. La web muestra el recorrido del árbol nodo a nodo para cada caso, permite dar feedback sobre la predicción y el feedback sirve para reentrenar una nueva versión del modelo.
+
+> **Aviso:** proyecto educativo. No es un dispositivo médico ni un diagnóstico; no sustituye la valoración de un profesional sanitario.
+
+## Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `app.py` | API FastAPI + sitio estático; carga el modelo una vez y solo hace `predict_proba` |
+| `train.py` | Entrenamiento y evaluación (genera `models/model_v1.*`) |
+| `retrain.py` | Reentrenamiento con el dataset original + feedback exportado |
+| `export_feedback.py` | Exporta el feedback de SQLite a `data/feedback_dataset.csv` |
+| `static/` | Interfaz web (HTML, JS, CSS) |
+| `models/` | Modelos versionados (`model_vN.joblib/json`) y `active_model` |
+| `data/raw/heart.csv` | Dataset original (nunca se mezcla con el feedback) |
+| `tests/` | pytest |
+| `docs/` | Decisiones, fuentes y revisiones por fase |
+
+## Reproducir en local
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # en fish: source .venv/bin/activate.fish
+pip install -r requirements.txt
+python train.py        # esperado: recall test 0,824 -> criterio (recall >= 0,85) NO CUMPLIDO
+pytest
+uvicorn app:app --port 8000
+```
+
+Abrir http://127.0.0.1:8000.
+
+## Endpoints
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | `/api/model` | Metadatos y métricas del modelo activo |
+| GET | `/api/qa/cases` | Control de calidad: casos guardados vs. predicción actual |
+| GET | `/api/tree` | Nodos del árbol |
+| POST | `/api/predict` | Predicción y camino por el árbol (con rate limit) |
+| POST | `/api/predict/stream` | Igual, como SSE nodo a nodo (con rate limit) |
+| POST | `/api/feedback` | Registra si la predicción fue correcta (con rate limit) |
+| GET | `/api/stats` | Resumen del feedback y señal de reentrenamiento |
+
+## Flujo de feedback y reentrenamiento
+
+1. Los usuarios envían feedback desde la web (`data/feedback.db`).
+2. `python export_feedback.py` genera `data/feedback_dataset.csv`.
+3. `python retrain.py` entrena una nueva versión en `models/`.
+4. Reiniciar la API para que cargue el modelo nuevo (la API nunca reentrena).
+
+El feedback es juicio del usuario, no verdad clínica.
+
+## Despliegue en un VPS
+
+```bash
+docker compose up -d --build
+```
+
+El contenedor corre como uid 1000 y escribe en los volúmenes `./data` y `./models`; en el VPS deben ser de ese uid:
+
+```bash
+sudo chown -R 1000:1000 data models
+```
+
+Reentrenar dentro del contenedor:
+
+```bash
+docker compose run --rm web python export_feedback.py && docker compose run --rm web python retrain.py && docker compose restart web
+```
+
+La API usa 1 worker porque el rate limit está en memoria. El puerto solo se publica en `127.0.0.1:8000`; para exponerlo hace falta un reverse proxy con HTTPS. Ejemplo con Caddy (`Caddyfile`):
+
+```
+dominio.example {
+    reverse_proxy 127.0.0.1:8000
+}
+```
+
+Caddy no bufferiza `text/event-stream`, así que el SSE llega nodo a nodo, y reemplaza el `X-Forwarded-For` que mande el cliente (verificado: el límite de tasa responde 429 a la petición 31 aunque el cliente falsee la cabecera).
+
+Con nginx usa `proxy_set_header X-Forwarded-For $remote_addr;` (**no** `$proxy_add_x_forwarded_for`: añade a la cabecera que envía el cliente y uvicorn toma la primera IP, así que cualquiera podría saltarse el límite de tasa inventando una IP; verificado) y desactiva el buffering en `/api/predict/stream` (`proxy_buffering off;`).
+
+## Documentación
+
+- Revisiones por fase: [docs/revision/](docs/revision/)
+- Fuentes: [docs/fuentes.md](docs/fuentes.md)
+- Decisiones: [docs/decisiones.md](docs/decisiones.md)
+
+## Licencias de terceros
+
+- Datos: `data/raw/heart.csv` es el [Heart Failure Prediction Dataset](https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction) (fedesoriano, Kaggle, 2021), publicado bajo [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/); contenidos © autores originales. Combina bases del repositorio UCI Heart Disease (Janosi, Steinbrunn, Pfisterer, Detrano, 1989).
+- Fuentes tipográficas: Geist y Geist Mono (Vercel), [SIL Open Font License 1.1](https://openfontlicense.org), servidas desde `static/fonts/`.

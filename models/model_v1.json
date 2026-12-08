@@ -1,0 +1,167 @@
+{
+  "version": "v1",
+  "created_at": "2026-12-08T17:38:15.581896+00:00",
+  "dataset": {
+    "path": "data/raw/heart.csv",
+    "sha256": "948420b084d8a3a0ca42b8419fce9aee175879e43f8aedf712377899a67aa49b"
+  },
+  "n_train": 734,
+  "n_test": 184,
+  "features": [
+    "Age",
+    "RestingBP",
+    "Cholesterol",
+    "FastingBS",
+    "MaxHR",
+    "Oldpeak",
+    "Sex",
+    "ChestPainType",
+    "RestingECG",
+    "ExerciseAngina",
+    "ST_Slope"
+  ],
+  "target": "HeartDisease",
+  "best_params": {
+    "tree__max_depth": 4,
+    "tree__min_samples_leaf": 10
+  },
+  "cv_recall_mean": 0.8820234869015356,
+  "cv_recall_std": 0.060367907143819115,
+  "threshold": 0.44,
+  "threshold_method": "mayor umbral con recall OOF >= 0.90 en CV 5-fold sobre train",
+  "oof_recall_at_threshold": 0.9014778325123153,
+  "oof_precision_at_threshold": 0.8261851015801355,
+  "alternativas_cv": [
+    {
+      "modelo": "Arbol de decision",
+      "recall": 0.882,
+      "precision": 0.842,
+      "roc_auc": 0.905
+    },
+    {
+      "modelo": "Regresion logistica",
+      "recall": 0.867,
+      "precision": 0.862,
+      "roc_auc": 0.922
+    },
+    {
+      "modelo": "Random forest",
+      "recall": 0.894,
+      "precision": 0.855,
+      "roc_auc": 0.928
+    }
+  ],
+  "casos": [
+    {
+      "index": 305,
+      "banda": "alta",
+      "input": {
+        "Age": 51,
+        "RestingBP": 120,
+        "Cholesterol": null,
+        "FastingBS": 1,
+        "MaxHR": 127,
+        "Oldpeak": 1.5,
+        "Sex": "F",
+        "ChestPainType": "ASY",
+        "RestingECG": "Normal",
+        "ExerciseAngina": "Y",
+        "ST_Slope": "Up"
+      },
+      "y_true": 1,
+      "proba": 1.0
+    },
+    {
+      "index": 308,
+      "banda": "media",
+      "input": {
+        "Age": 58,
+        "RestingBP": 115,
+        "Cholesterol": null,
+        "FastingBS": 1,
+        "MaxHR": 138,
+        "Oldpeak": 0.5,
+        "Sex": "M",
+        "ChestPainType": "ASY",
+        "RestingECG": "Normal",
+        "ExerciseAngina": "N",
+        "ST_Slope": "Up"
+      },
+      "y_true": 1,
+      "proba": 0.6
+    },
+    {
+      "index": 234,
+      "banda": "baja",
+      "input": {
+        "Age": 54,
+        "RestingBP": 140,
+        "Cholesterol": 309,
+        "FastingBS": 0,
+        "MaxHR": 140,
+        "Oldpeak": 0.0,
+        "Sex": "F",
+        "ChestPainType": "ATA",
+        "RestingECG": "ST",
+        "ExerciseAngina": "N",
+        "ST_Slope": "Up"
+      },
+      "y_true": 0,
+      "proba": 0.0
+    }
+  ],
+  "test_metrics": {
+    "recall": 0.8235294117647058,
+    "precision": 0.8076923076923077,
+    "f1": 0.8155339805825242,
+    "accuracy": 0.7934782608695652,
+    "roc_auc": 0.8478000956480154,
+    "confusion_matrix": [
+      [
+        62,
+        20
+      ],
+      [
+        18,
+        84
+      ]
+    ],
+    "success": false
+  },
+  "test_metrics_threshold_0_5": {
+    "recall": 0.803921568627451,
+    "precision": 0.82,
+    "f1": 0.8118811881188119,
+    "accuracy": 0.7934782608695652,
+    "roc_auc": 0.8478000956480154,
+    "confusion_matrix": [
+      [
+        64,
+        18
+      ],
+      [
+        20,
+        82
+      ]
+    ],
+    "success": false
+  },
+  "nota_test": "El umbral se añadió después de ver que v1 con 0.5 no cumplía (recall 0.80); se eligió solo con train y el test se evaluó una vez.",
+  "success_criterion": "recall clase enferma >= 0.85 en test",
+  "random_state": 42,
+  "versions": {
+    "python": "3.14.10",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "qa": {
+    "columnas_csv_esperadas": true,
+    "indices_train_test_disjuntos": true,
+    "diferencia_proporcion_positivos": 0.0012,
+    "max_depth_en_3_5": true,
+    "umbral_en_0_1_calculado_solo_con_train": true,
+    "modelo_recargado_predict_proba_identico": true
+  }
+}
