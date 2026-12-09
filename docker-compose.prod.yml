@@ -1,0 +1,27 @@
+# Producción: sin puertos publicados en el host. El reverse proxy (Caddy, Traefik, nginx…)
+# debe estar en la red "proxy" y apuntar a http://heart-ml:8000.
+# Uso: docker network create proxy   (una sola vez, si tu proxy no la creó ya)
+#      docker compose -f docker-compose.prod.yml up -d --build
+# No requiere variables de entorno: el código usa /app/data y /app/models por defecto.
+services:
+  web:
+    build: .
+    image: heart-ml:latest
+    expose:
+      - "8000"
+    volumes:
+      - models:/app/models
+      - data:/app/data
+    networks:
+      proxy:
+        aliases: [heart-ml]
+    restart: unless-stopped
+
+volumes:
+  models:
+  data:
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-proxy}  # p. ej. PROXY_NETWORK=coolify si usas el proxy de Coolify

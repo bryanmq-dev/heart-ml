@@ -174,7 +174,7 @@ def run_prediction(p: PatientIn):
 def get_model():
     m = app.state.meta
     keys = ("version", "created_at", "threshold", "best_params", "alternativas_cv", "casos", "features", "nota_test",
-            "n_train", "n_test", "qa", "oof_recall_at_threshold")
+            "n_train", "n_test", "qa", "oof_recall_at_threshold", "target", "random_state")
     return {**{k: m[k] for k in keys}, "band_high": BAND_HIGH, "test_metrics": m["test_metrics"],
             "test_metrics_threshold_0_5": m["test_metrics_threshold_0_5"],
             "cv_recall": {"mean": m["cv_recall_mean"], "std": m["cv_recall_std"]}}

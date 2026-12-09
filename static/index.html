@@ -51,7 +51,7 @@
     <div class="side">
       <aside class="qa" aria-labelledby="qa1-t" aria-describedby="qa1-d">
         <h3 id="qa1-t">Control de calidad · fase 1</h3>
-        <p id="qa1-d">Se comprueba que los datos usados al entrenar tienen exactamente las columnas esperadas y que esta tabla las describe todas.</p>
+        <p id="qa1-d">Se verificó que los datos contienen la información necesaria para la decisión: las 11 variables de consulta y prueba de esfuerzo y el diagnóstico de cada paciente, todas descritas en esta tabla.</p>
         <ul id="qa-f1"><li class="pend">Verificando…</li></ul>
       </aside>
     </div>
@@ -452,7 +452,7 @@ CAT = ["Sex", "ChestPainType", "RestingECG", "ExerciseAngina", "ST_Slope"]</code
   </div>
   <aside class="qa" aria-labelledby="qa2-t" aria-describedby="qa2-d">
     <h3 id="qa2-t">Control de calidad · fase 2</h3>
-    <p id="qa2-d">Se comprueba que ningún paciente está a la vez en entrenamiento y en prueba, y que ambos conjuntos tienen casi la misma proporción de enfermos.</p>
+    <p id="qa2-d">Se verificó que no quedan datos faltantes tras la preparación, que la variable a predecir no se usa como entrada y que ningún paciente está a la vez en entrenamiento y en prueba.</p>
     <ul id="qa-f2"><li class="pend">Verificando…</li></ul>
   </aside>
   <p class="sr" id="copiado" role="status" aria-live="polite"></p>
@@ -472,7 +472,7 @@ CAT = ["Sex", "ChestPainType", "RestingECG", "ExerciseAngina", "ST_Slope"]</code
       <p class="nota-test"><strong>Nota de transparencia.</strong> <span id="nota-test"></span></p>
       <aside class="qa" aria-labelledby="qa3-t" aria-describedby="qa3-d">
         <h3 id="qa3-t">Control de calidad · fase 3</h3>
-        <p id="qa3-d">Se comprueba que la profundidad elegida está en el rango buscado, que el umbral se calculó solo con entrenamiento y que el árbol que sirve la API respeta esa profundidad.</p>
+        <p id="qa3-d">Se fijó la semilla aleatoria (random_state = 42) para que el entrenamiento produzca siempre el mismo resultado; además, la profundidad está en el rango buscado y el umbral se calculó solo con entrenamiento.</p>
         <ul id="qa-f3"><li class="pend">Verificando…</li></ul>
       </aside>
     </div>
@@ -522,7 +522,7 @@ CAT = ["Sex", "ChestPainType", "RestingECG", "ExerciseAngina", "ST_Slope"]</code
   </div>
   <aside class="qa" aria-labelledby="qa4-t" aria-describedby="qa4-d">
     <h3 id="qa4-t">Control de calidad · fase 4</h3>
-    <p id="qa4-d">Se recalculan, a partir de la matriz de confusión, el tamaño del test y el recall que se muestran arriba.</p>
+    <p id="qa4-d">El modelo se evaluó con datos que no se usaron en el entrenamiento (20 % de prueba, separado antes de ajustar). Se recalculan, a partir de la matriz de confusión, el tamaño del test y el recall que se muestran arriba.</p>
     <ul id="qa-f4"><li class="pend">Verificando…</li></ul>
   </aside>
 </section>
@@ -611,7 +611,7 @@ CAT = ["Sex", "ChestPainType", "RestingECG", "ExerciseAngina", "ST_Slope"]</code
   </div>
   <aside class="qa" aria-labelledby="qa5-t" aria-describedby="qa5-d" title="El servidor pasa los tres casos de ejemplo por la misma función que usa /api/predict y se verifica que da la probabilidad y la banda guardadas al entrenar. No guarda nada en la base de datos ni consume el límite de solicitudes.">
     <h3 id="qa5-t">Control de calidad · fase 5</h3>
-    <p id="qa5-d">El servidor pasa los tres casos de ejemplo por la misma función que usa /api/predict y se verifica que da la probabilidad y la banda guardadas al entrenar. No guarda nada en la base de datos ni consume el límite de solicitudes.</p>
+    <p id="qa5-d">Los casos de prueba producen en el sitio el mismo resultado que en el entorno de entrenamiento: el servidor pasa los tres casos de ejemplo por la misma función que usa /api/predict y se verifica que da la probabilidad y la banda guardadas al entrenar. No guarda nada en la base de datos ni consume el límite de solicitudes.</p>
     <ul id="qa-f5"><li class="pend">Verificando…</li></ul>
   </aside>
 </section>
@@ -656,7 +656,7 @@ CAT = ["Sex", "ChestPainType", "RestingECG", "ExerciseAngina", "ST_Slope"]</code
   </div>
   <aside class="qa" aria-labelledby="qa6-t" aria-describedby="qa6-d">
     <h3 id="qa6-t">Control de calidad · fase 6</h3>
-    <p id="qa6-d">Se comprueba que el servicio de estadísticas responde y que la matriz acumulada es coherente con el total de respuestas.</p>
+    <p id="qa6-d">Se definió el indicador que se vigila (recall calculado con el feedback) y el valor a partir del cual se reentrena (menos de 0,80 con al menos 30 respuestas); el servicio lo calcula en vivo.</p>
     <ul id="qa-f6"><li class="pend">Verificando…</li></ul>
   </aside>
 </section>

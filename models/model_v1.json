@@ -1,6 +1,6 @@
 {
   "version": "v1",
-  "created_at": "2026-12-08T17:38:15.581896+00:00",
+  "created_at": "2026-12-09T02:06:29.477135+00:00",
   "dataset": {
     "path": "data/raw/heart.csv",
     "sha256": "948420b084d8a3a0ca42b8419fce9aee175879e43f8aedf712377899a67aa49b"
@@ -158,6 +158,10 @@
   },
   "qa": {
     "columnas_csv_esperadas": true,
+    "objetivo_completo_y_binario": true,
+    "faltantes_tras_preparacion": 0,
+    "objetivo_fuera_de_las_entradas": true,
+    "reentrenar_con_semilla_da_mismo_modelo": true,
     "indices_train_test_disjuntos": true,
     "diferencia_proporcion_positivos": 0.0012,
     "max_depth_en_3_5": true,

@@ -13,6 +13,7 @@ USER app
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/model', timeout=4)"
-# 1 worker: el rate limit vive en memoria. forwarded-allow-ips="*" es seguro SOLO porque
-# compose publica el puerto en 127.0.0.1 y unicamente el reverse proxy llega al contenedor.
+# 1 worker: el rate limit vive en memoria. forwarded-allow-ips="*" es seguro SOLO porque el
+# puerto no es publico (127.0.0.1 en docker-compose.yml, red interna en docker-compose.prod.yml)
+# y el reverse proxy reemplaza X-Forwarded-For con la IP real del cliente.
 CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--proxy-headers", "--forwarded-allow-ips=*"]

@@ -68,6 +68,25 @@ Abrir http://localhost:8000. Si el puerto 8000 está ocupado: `PORT=8080 docker 
 - Actualizar tras un `git pull`: `docker compose up -d --build`.
 - Ver logs: `docker compose logs -f web`. Detener: `docker compose down`.
 
+## Producción (sin puertos expuestos)
+
+`docker-compose.prod.yml` no publica ningún puerto: el contenedor solo es alcanzable por la red de Docker `proxy`, donde debe estar tu reverse proxy con HTTPS. No requiere variables de entorno.
+
+```bash
+docker network create proxy        # una vez, si tu proxy no la creó ya
+docker compose -f docker-compose.prod.yml up -d --build
+```
+
+En el proxy, el destino es `http://heart-ml:8000`. Ejemplo con Caddy en la misma red:
+
+```
+dominio.example {
+    reverse_proxy heart-ml:8000
+}
+```
+
+Si tu proxy usa otra red (por ejemplo Coolify usa `coolify`): `PROXY_NETWORK=coolify docker compose -f docker-compose.prod.yml up -d --build`. Para reentrenar o ver logs, agrega `-f docker-compose.prod.yml` a los comandos de abajo.
+
 Reentrenar dentro del contenedor:
 
 ```bash

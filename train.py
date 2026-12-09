@@ -158,8 +158,21 @@ def main(version="v1"):
     alternativas = compare_alternatives(X_train, y_train, gs.best_params_)
     casos = pick_cases(model, X_test, y_test, threshold)
 
+    # guía F2: sin faltantes tras preparar y el objetivo nunca es entrada; guía F3: la semilla da el mismo modelo
+    prep = model.named_steps["prep"]
+    faltantes = int(np.isnan(prep.transform(X_train)).sum() + np.isnan(prep.transform(X_test)).sum())
+    assert faltantes == 0, f"quedan {faltantes} faltantes tras la preparacion"
+    assert TARGET not in X_train.columns and TARGET not in NUM + CAT, "el objetivo se usa como entrada"
+    rep = clone(model).fit(X_train, y_train)
+    assert np.array_equal(rep.predict_proba(X_test), model.predict_proba(X_test)), "reentrenar con la misma semilla cambia el modelo"
+    assert raw[TARGET].notna().all() and set(raw[TARGET]) == {0, 1}, "el objetivo debe estar completo y ser 0/1"
+
     qa = {
         "columnas_csv_esperadas": True,
+        "objetivo_completo_y_binario": True,
+        "faltantes_tras_preparacion": faltantes,
+        "objetivo_fuera_de_las_entradas": True,
+        "reentrenar_con_semilla_da_mismo_modelo": True,
         "indices_train_test_disjuntos": True,
         "diferencia_proporcion_positivos": round(float(gap), 4),
         "max_depth_en_3_5": True,

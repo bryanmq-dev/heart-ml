@@ -557,13 +557,17 @@ async function init() {
   const checks = {
     f1: [
       ['las 12 columnas coinciden con las esperadas (qa.columnas_csv_esperadas)', () => M.qa.columnas_csv_esperadas === true],
+      ['el diagnóstico (objetivo) está en todos los pacientes y es 0/1 (qa.objetivo_completo_y_binario)', () => M.qa.objetivo_completo_y_binario === true],
       ['esta página describe 12 variables: 11 predictoras de la API + el objetivo', () => $('#vars tbody').rows.length === 12 && M.features.length === 11],
     ],
     f2: [
+      [`quedan ${M.qa.faltantes_tras_preparacion} faltantes tras la preparación (qa.faltantes_tras_preparacion)`, () => M.qa.faltantes_tras_preparacion === 0],
+      [`el objetivo (${M.target}) no está entre las ${M.features.length} entradas del modelo`, () => !M.features.includes(M.target) && M.qa.objetivo_fuera_de_las_entradas === true],
       ['los índices de entrenamiento y prueba son disjuntos (qa.indices_train_test_disjuntos)', () => M.qa.indices_train_test_disjuntos === true],
       [`la proporción de enfermos difiere ${es(M.qa.diferencia_proporcion_positivos, 4)} entre ambos (< 0,02)`, () => M.qa.diferencia_proporcion_positivos < 0.02],
     ],
     f3: [
+      [`semilla fijada: random_state = ${M.random_state}; reentrenar con ella da el mismo modelo`, () => M.random_state === 42 && M.qa.reentrenar_con_semilla_da_mismo_modelo === true],
       ['max_depth está entre 3 y 5 (qa.max_depth_en_3_5)', () => M.qa.max_depth_en_3_5 === true],
       ['el umbral se calculó solo con entrenamiento (qa.umbral_en_0_1_calculado_solo_con_train)', () => M.qa.umbral_en_0_1_calculado_solo_con_train === true],
       [`ningún nodo de /api/tree supera la profundidad ${M.best_params.tree__max_depth} (${nodes.length} nodos, ${nodes.filter(n => n.is_leaf).length} hojas)`,
@@ -582,6 +586,9 @@ async function init() {
     }]),
     f6: [
       ['/api/stats responde', async () => (await fetch('/api/stats')).ok],
+      ['el indicador está definido: recall del feedback; se reentrena con ≥ 30 respuestas y recall < 0,80', async () => {
+        const g = (await getJSON('/api/stats')).senal_reentrenamiento; return g.min_feedback === 30 && g.recall_minimo === 0.8;
+      }],
       ['la matriz acumulada suma el total de respuestas', async () => { const s = await getJSON('/api/stats'); return sum(s.matriz) === s.total; }],
     ],
   };
