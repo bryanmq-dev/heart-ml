@@ -8,128 +8,128 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d10">
 <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/app.css">
 <script src="/app.js" defer></script>
 </head>
-<body data-v="inicio">
+<body data-v="inicio" class="group/body flex min-h-dvh flex-col bg-bg font-sans text-base leading-[1.6] text-text antialiased [--padx:clamp(20px,4vw,56px)] [--wmax:1440px] [--w:min(100%_-_2_*_var(--padx),var(--wmax))] data-[v=fase-5]:[--padx:clamp(16px,2vw,32px)] data-[v=fase-5]:[--wmax:1680px] desk:data-[v=fase-5]:[--gx:clamp(16px,2vw,32px)] desk:data-[v=fase-5]:[--gy:clamp(5px,1.1vh,12px)] desk:data-[v=fase-5]:[--fs:clamp(14px,.55rem_+_.75vh,16px)] desk:data-[v=fase-5]:[--sw:clamp(284px,23vw,340px)] desk:data-[v=fase-5]:grid desk:data-[v=fase-5]:h-dvh desk:data-[v=fase-5]:grid-rows-[auto_minmax(0,1fr)_auto]">
 
-<header class="top" id="top">
-  <div class="top-in"><nav aria-label="Fases del proyecto"><a class="brand" href="#inicio">Derivación cardiológica</a><div class="steps"><ol class="stepper" id="stepper"><li><a href="#inicio"><span class="t">Inicio</span></a></li><li><a href="#fase-1"><span class="n">1</span><span class="t">Problema y datos</span><span class="mk" id="mk-f1" role="img" aria-label="control de calidad en curso"></span></a></li><li><a href="#fase-2"><span class="n">2</span><span class="t">Preparación</span><span class="mk" id="mk-f2" role="img" aria-label="control de calidad en curso"></span></a></li><li><a href="#fase-3"><span class="n">3</span><span class="t">Modelo</span><span class="mk" id="mk-f3" role="img" aria-label="control de calidad en curso"></span></a></li><li><a href="#fase-4"><span class="n">4</span><span class="t">Evaluación</span><span class="mk" id="mk-f4" role="img" aria-label="control de calidad en curso"></span></a></li><li><a href="#fase-5"><span class="n">5</span><span class="t">Probar</span><span class="mk" id="mk-f5" role="img" aria-label="control de calidad en curso"></span></a></li><li><a href="#fase-6"><span class="n">6</span><span class="t">Monitoreo</span><span class="mk" id="mk-f6" role="img" aria-label="control de calidad en curso"></span></a></li></ol><span class="ind" id="ind" aria-hidden="true"></span></div></nav></div>
-  <div class="aviso-w"><p class="aviso" role="note"><strong>Apoyo a la decisión:</strong> no es un diagnóstico ni reemplaza el criterio médico.</p></div>
+<header class="sticky top-0 z-10 border-b border-line bg-bg/94 backdrop-blur-sm" id="top">
+  <div class="mx-auto w-(--w)"><nav aria-label="Fases del proyecto" class="flex items-center gap-8 overflow-x-auto whitespace-nowrap [scrollbar-width:none]"><a class="hidden font-semibold tracking-[-.01em] text-text no-underline min-[1360px]:block" href="#inicio">Derivación cardiológica</a><div class="relative"><ol class="m-0 flex list-none gap-6 p-0" id="stepper"><li><a class="group/a flex min-h-[42px] items-center gap-2 px-1 text-[.92rem] text-muted no-underline transition-colors duration-120 ease-out hover:text-text aria-[current=step]:font-semibold aria-[current=step]:text-text max-sm:min-h-11 max-[640px]:min-w-10 max-[640px]:justify-center" href="#inicio"><span>Inicio</span></a></li><li><a class="group/a flex min-h-[42px] items-center gap-2 px-1 text-[.92rem] text-muted no-underline transition-colors duration-120 ease-out hover:text-text aria-[current=step]:font-semibold aria-[current=step]:text-text max-sm:min-h-11 max-[640px]:min-w-10 max-[640px]:justify-center" href="#fase-1"><span class="inline-grid h-5 min-w-5 place-items-center rounded-full border border-line-strong font-mono text-[.78rem] tabular-nums group-aria-[current=step]/a:bg-text group-aria-[current=step]/a:text-bg">1</span><span class="max-[640px]:group-not-aria-[current=step]/a:hidden">Problema y datos</span><span class="mk inline-flex size-3.5 items-center justify-center before:size-1 before:rounded-full before:bg-faint before:content-['']" id="mk-f1" role="img" aria-label="control de calidad en curso"></span></a></li><li><a class="group/a flex min-h-[42px] items-center gap-2 px-1 text-[.92rem] text-muted no-underline transition-colors duration-120 ease-out hover:text-text aria-[current=step]:font-semibold aria-[current=step]:text-text max-sm:min-h-11 max-[640px]:min-w-10 max-[640px]:justify-center" href="#fase-2"><span class="inline-grid h-5 min-w-5 place-items-center rounded-full border border-line-strong font-mono text-[.78rem] tabular-nums group-aria-[current=step]/a:bg-text group-aria-[current=step]/a:text-bg">2</span><span class="max-[640px]:group-not-aria-[current=step]/a:hidden">Preparación</span><span class="mk inline-flex size-3.5 items-center justify-center before:size-1 before:rounded-full before:bg-faint before:content-['']" id="mk-f2" role="img" aria-label="control de calidad en curso"></span></a></li><li><a class="group/a flex min-h-[42px] items-center gap-2 px-1 text-[.92rem] text-muted no-underline transition-colors duration-120 ease-out hover:text-text aria-[current=step]:font-semibold aria-[current=step]:text-text max-sm:min-h-11 max-[640px]:min-w-10 max-[640px]:justify-center" href="#fase-3"><span class="inline-grid h-5 min-w-5 place-items-center rounded-full border border-line-strong font-mono text-[.78rem] tabular-nums group-aria-[current=step]/a:bg-text group-aria-[current=step]/a:text-bg">3</span><span class="max-[640px]:group-not-aria-[current=step]/a:hidden">Modelo</span><span class="mk inline-flex size-3.5 items-center justify-center before:size-1 before:rounded-full before:bg-faint before:content-['']" id="mk-f3" role="img" aria-label="control de calidad en curso"></span></a></li><li><a class="group/a flex min-h-[42px] items-center gap-2 px-1 text-[.92rem] text-muted no-underline transition-colors duration-120 ease-out hover:text-text aria-[current=step]:font-semibold aria-[current=step]:text-text max-sm:min-h-11 max-[640px]:min-w-10 max-[640px]:justify-center" href="#fase-4"><span class="inline-grid h-5 min-w-5 place-items-center rounded-full border border-line-strong font-mono text-[.78rem] tabular-nums group-aria-[current=step]/a:bg-text group-aria-[current=step]/a:text-bg">4</span><span class="max-[640px]:group-not-aria-[current=step]/a:hidden">Evaluación</span><span class="mk inline-flex size-3.5 items-center justify-center before:size-1 before:rounded-full before:bg-faint before:content-['']" id="mk-f4" role="img" aria-label="control de calidad en curso"></span></a></li><li><a class="group/a flex min-h-[42px] items-center gap-2 px-1 text-[.92rem] text-muted no-underline transition-colors duration-120 ease-out hover:text-text aria-[current=step]:font-semibold aria-[current=step]:text-text max-sm:min-h-11 max-[640px]:min-w-10 max-[640px]:justify-center" href="#fase-5"><span class="inline-grid h-5 min-w-5 place-items-center rounded-full border border-line-strong font-mono text-[.78rem] tabular-nums group-aria-[current=step]/a:bg-text group-aria-[current=step]/a:text-bg">5</span><span class="max-[640px]:group-not-aria-[current=step]/a:hidden">Probar</span><span class="mk inline-flex size-3.5 items-center justify-center before:size-1 before:rounded-full before:bg-faint before:content-['']" id="mk-f5" role="img" aria-label="control de calidad en curso"></span></a></li><li><a class="group/a flex min-h-[42px] items-center gap-2 px-1 text-[.92rem] text-muted no-underline transition-colors duration-120 ease-out hover:text-text aria-[current=step]:font-semibold aria-[current=step]:text-text max-sm:min-h-11 max-[640px]:min-w-10 max-[640px]:justify-center" href="#fase-6"><span class="inline-grid h-5 min-w-5 place-items-center rounded-full border border-line-strong font-mono text-[.78rem] tabular-nums group-aria-[current=step]/a:bg-text group-aria-[current=step]/a:text-bg">6</span><span class="max-[640px]:group-not-aria-[current=step]/a:hidden">Monitoreo</span><span class="mk inline-flex size-3.5 items-center justify-center before:size-1 before:rounded-full before:bg-faint before:content-['']" id="mk-f6" role="img" aria-label="control de calidad en curso"></span></a></li></ol><span class="absolute bottom-0 left-0 h-[3px] w-px origin-top-left bg-text transition-transform duration-260 ease-in-out motion-reduce:transition-none" id="ind" aria-hidden="true"></span></div></nav></div>
+  <div class="border-t border-line bg-surface"><p class="mx-auto mb-0 min-h-8 w-(--w) py-1.5 text-[13px] leading-[1.4] text-muted [&>strong]:mr-[.3em] [&>strong]:font-semibold [&>strong]:text-text" role="note"><strong>Apoyo a la decisión:</strong> no es un diagnóstico ni reemplaza el criterio médico.</p></div>
 </header>
 
-<main>
-<noscript><p class="sec-pad">Este sitio necesita JavaScript para mostrar los resultados del modelo.</p></noscript>
-<p id="fallo" class="fallo" role="alert" hidden></p>
+<main class="shrink-0 grow basis-auto desk:group-data-[v=fase-5]/body:flex desk:group-data-[v=fase-5]/body:min-h-0 desk:group-data-[v=fase-5]/body:flex-col">
+<noscript><p class="mx-auto my-6 w-(--w)">Este sitio necesita JavaScript para mostrar los resultados del modelo.</p></noscript>
+<p id="fallo" class="mb-0 border-b border-alta-b bg-alta-t px-(--padx) py-3 font-semibold text-alta" role="alert" hidden></p>
 
 <!-- 1. INICIO -->
-<section id="inicio" class="sec hero vista">
-  <div class="split">
+<section id="inicio" class="mx-auto w-(--w) pt-24 max-sm:pt-12">
+  <div class="mt-12 grid grid-cols-[minmax(0,1fr)] items-center justify-between gap-x-12 gap-y-8 min-[1001px]:grid-cols-[minmax(0,70ch)_minmax(18rem,26rem)]">
     <div>
-      <h1 tabindex="-1">Árbol de derivación cardiológica</h1>
-      <p class="lede">Un modelo de aprendizaje automático que ayuda a decidir a qué pacientes conviene derivar primero a una evaluación cardiológica.</p>
-      <p class="meta">Integrantes: Bryan Iban Mamani Quispe, Dubraska Arguedas Guerreros y Carlos Conde Mamani<br>Materia: Tecnologías Emergentes I</p>
+      <h1 tabindex="-1" class="focus:outline-none">Árbol de derivación cardiológica</h1>
+      <p class="text-[1.3rem] leading-normal text-text">Un modelo de aprendizaje automático que ayuda a decidir a qué pacientes conviene derivar primero a una evaluación cardiológica.</p>
+      <p class="text-muted">Integrantes: Bryan Iban Mamani Quispe, Dubraska Arguedas Guerreros y Carlos Conde Mamani<br>Materia: Tecnologías Emergentes I</p>
     </div>
-    <div class="side">
-      <p class="callout-aviso"><strong>Resultado principal.</strong> En la fase 4 el modelo no cumplió el criterio de éxito que nos fijamos antes de entrenar. Por eso sirve para priorizar, no para descartar a nadie.</p>
+    <div class="[&>:last-child]:mb-0">
+      <p class="rounded-panel border border-alta-b bg-alta-t px-6 py-4"><strong>Resultado principal.</strong> En la fase 4 el modelo no cumplió el criterio de éxito que nos fijamos antes de entrenar. Por eso sirve para priorizar, no para descartar a nadie.</p>
       <p>Este sitio recorre las seis fases del ciclo CRISP-ML(Q), una por vez y con los botones «Anterior» y «Siguiente»: del problema y los datos al monitoreo. Termina con un formulario para probar el modelo y ver, nodo por nodo, cómo decide.</p>
     </div>
   </div>
 </section>
 
 <!-- 2. PROBLEMA Y DATOS -->
-<section id="fase-1" class="sec vista" hidden>
-  <div class="hd"><h2 tabindex="-1">Problema y datos</h2><p>Fase 1 de CRISP-ML(Q): entendimiento del problema y de los datos.</p></div>
-  <div class="split">
-    <div class="prose">
+<section id="fase-1" class="mx-auto w-(--w) pt-18 max-sm:pt-12" hidden>
+  <div class="mb-8"><h2 tabindex="-1" class="focus:outline-none">Problema y datos</h2><p class="mb-0 max-w-measure text-muted">Fase 1 de CRISP-ML(Q): entendimiento del problema y de los datos.</p></div>
+  <div class="mt-0 grid grid-cols-[minmax(0,1fr)] items-start justify-between gap-x-12 gap-y-8 min-[1001px]:grid-cols-[minmax(0,70ch)_minmax(18rem,26rem)]">
+    <div class="max-w-measure [&>:last-child]:mb-0">
       <p><strong>Decisión que apoya.</strong> Dado un paciente con sus datos de consulta y de prueba de esfuerzo, ¿conviene derivarlo con prioridad a cardiología? El modelo estima si hoy presenta enfermedad coronaria; no predice un evento futuro.</p>
       <p><strong>Criterio de éxito (fijado antes de entrenar).</strong> Recall de la clase enferma ≥ 0,85 en el conjunto de prueba. Se prioriza el recall porque el error caro es no detectar a un paciente enfermo.</p>
       <p><strong>Origen.</strong> <a href="https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction">Heart Failure Prediction Dataset</a> (Soriano, F., Kaggle, 2021). Reúne 1.190 registros de cinco bases del repositorio UCI (Cleveland 303, Hungarian 294, Switzerland 123, Long Beach VA 200, Stalog 270); al eliminar 272 duplicados quedan 918. Los conteos por base provienen de <a href="https://huggingface.co/spaces/CardioTrack/CardioTrackTest/blob/main/data/README.md">un espejo de la ficha</a>. Licencia en Kaggle: <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a> para la base de datos; contenidos © autores originales.</p>
       <p><strong>Qué significa el objetivo.</strong> La variable <code>HeartDisease</code> proviene del diagnóstico angiográfico de UCI (<a href="https://archive.ics.uci.edu/dataset/45/heart+disease">heart disease</a>, DOI 10.24432/C52P4X): 1 = estrechamiento de diámetro &gt; 50 %, 0 = &lt; 50 %. Es presencia actual de enfermedad, no un riesgo a 10 años (ver también <a href="https://doi.org/10.1016/0002-9149(89)90524-9">Detrano et al., 1989</a>).</p>
       <p><strong>Tamaño y balance.</strong> 918 filas × 12 columnas (11 predictoras y el objetivo). 508 pacientes enfermos (55,3 %) y 410 sanos.</p>
     </div>
-    <div class="side">
-      <aside class="qa" aria-labelledby="qa1-t" aria-describedby="qa1-d">
-        <h3 id="qa1-t">Control de calidad · fase 1</h3>
-        <p id="qa1-d">Se verificó que los datos contienen la información necesaria para la decisión: las 11 variables de consulta y prueba de esfuerzo y el diagnóstico de cada paciente, todas descritas en esta tabla.</p>
-        <ul id="qa-f1"><li class="pend">Verificando…</li></ul>
+    <div class="[&>:last-child]:mb-0">
+      <aside class="qa rounded-panel border border-line bg-surface px-6 py-4 mt-0" aria-labelledby="qa1-t" aria-describedby="qa1-d">
+        <h3 id="qa1-t" class="mb-2 text-[.95rem] font-medium text-muted">Control de calidad · fase 1</h3>
+        <p id="qa1-d" class="mb-3 text-[.9rem] text-muted">Se verificó que los datos contienen la información necesaria para la decisión: las 11 variables de consulta y prueba de esfuerzo y el diagnóstico de cada paciente, todas descritas en esta tabla.</p>
+        <ul id="qa-f1" class="mb-0 list-none p-0 text-[.92rem]"><li class="pend mb-1 flex items-start gap-2 text-muted">Verificando…</li></ul>
       </aside>
     </div>
   </div>
 
-  <div class="bloque wide">
-    <table id="vars" class="data">
+  <div class="mt-12 max-sm:overflow-x-auto">
+    <table id="vars">
       <caption>Variables del dataset</caption>
       <thead><tr><th scope="col">Variable</th><th scope="col">Significado · unidades y códigos</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><code>Age</code></th><td>Edad del paciente <span class="u">años</span></td></tr>
-        <tr><th scope="row"><code>Sex</code></th><td>Sexo <span class="u">M = masculino, F = femenino</span></td></tr>
-        <tr><th scope="row"><code>ChestPainType</code></th><td>Tipo de dolor de pecho <span class="u">TA = angina típica; ATA = angina atípica; NAP = dolor no anginoso; ASY = asintomático</span></td></tr>
-        <tr><th scope="row"><code>RestingBP</code></th><td>Presión arterial sistólica en reposo <span class="u">mm Hg</span></td></tr>
-        <tr><th scope="row"><code>Cholesterol</code></th><td>Colesterol sérico <span class="u">mg/dL; un 0 significa «no medido»</span></td></tr>
-        <tr><th scope="row"><code>FastingBS</code></th><td>Glucosa en ayunas elevada <span class="u">1 = &gt; 120 mg/dL; 0 = no</span></td></tr>
-        <tr><th scope="row"><code>RestingECG</code></th><td>Electrocardiograma en reposo <span class="u">Normal; ST = anomalía de la onda ST-T; LVH = hipertrofia ventricular izquierda</span></td></tr>
-        <tr><th scope="row"><code>MaxHR</code></th><td>Frecuencia cardíaca máxima alcanzada en la prueba de esfuerzo <span class="u">latidos por minuto</span></td></tr>
-        <tr><th scope="row"><code>ExerciseAngina</code></th><td>Angina inducida por el ejercicio <span class="u">Y = sí; N = no</span></td></tr>
-        <tr><th scope="row"><code>Oldpeak</code></th><td>Depresión del segmento ST inducida por ejercicio respecto al reposo <span class="u">valor numérico; la ficha no indica unidad. Puede ser negativa (elevación del ST)</span></td></tr>
-        <tr><th scope="row"><code>ST_Slope</code></th><td>Pendiente del segmento ST en el pico del ejercicio <span class="u">Up = ascendente; Flat = plana; Down = descendente</span></td></tr>
-        <tr><th scope="row"><code>HeartDisease</code></th><td>Objetivo: enfermedad coronaria presente <span class="u">1 = enfermo; 0 = sano</span></td></tr>
+        <tr><th scope="row"><code>Age</code></th><td>Edad del paciente <span class="text-muted before:content-['·_']">años</span></td></tr>
+        <tr><th scope="row"><code>Sex</code></th><td>Sexo <span class="text-muted before:content-['·_']">M = masculino, F = femenino</span></td></tr>
+        <tr><th scope="row"><code>ChestPainType</code></th><td>Tipo de dolor de pecho <span class="text-muted before:content-['·_']">TA = angina típica; ATA = angina atípica; NAP = dolor no anginoso; ASY = asintomático</span></td></tr>
+        <tr><th scope="row"><code>RestingBP</code></th><td>Presión arterial sistólica en reposo <span class="text-muted before:content-['·_']">mm Hg</span></td></tr>
+        <tr><th scope="row"><code>Cholesterol</code></th><td>Colesterol sérico <span class="text-muted before:content-['·_']">mg/dL; un 0 significa «no medido»</span></td></tr>
+        <tr><th scope="row"><code>FastingBS</code></th><td>Glucosa en ayunas elevada <span class="text-muted before:content-['·_']">1 = &gt; 120 mg/dL; 0 = no</span></td></tr>
+        <tr><th scope="row"><code>RestingECG</code></th><td>Electrocardiograma en reposo <span class="text-muted before:content-['·_']">Normal; ST = anomalía de la onda ST-T; LVH = hipertrofia ventricular izquierda</span></td></tr>
+        <tr><th scope="row"><code>MaxHR</code></th><td>Frecuencia cardíaca máxima alcanzada en la prueba de esfuerzo <span class="text-muted before:content-['·_']">latidos por minuto</span></td></tr>
+        <tr><th scope="row"><code>ExerciseAngina</code></th><td>Angina inducida por el ejercicio <span class="text-muted before:content-['·_']">Y = sí; N = no</span></td></tr>
+        <tr><th scope="row"><code>Oldpeak</code></th><td>Depresión del segmento ST inducida por ejercicio respecto al reposo <span class="text-muted before:content-['·_']">valor numérico; la ficha no indica unidad. Puede ser negativa (elevación del ST)</span></td></tr>
+        <tr><th scope="row"><code>ST_Slope</code></th><td>Pendiente del segmento ST en el pico del ejercicio <span class="text-muted before:content-['·_']">Up = ascendente; Flat = plana; Down = descendente</span></td></tr>
+        <tr><th scope="row"><code>HeartDisease</code></th><td>Objetivo: enfermedad coronaria presente <span class="text-muted before:content-['·_']">1 = enfermo; 0 = sano</span></td></tr>
       </tbody>
     </table>
-    <p class="nota">La expansión de los códigos es la estándar de UCI; no se confirmó en la fuente primaria de Kaggle. El umbral de glucosa (&gt; 120 mg/dL) es el de la ficha de Kaggle; esa ficha no indica unidad para Oldpeak.</p>
+    <p class="text-[.88rem] text-muted">La expansión de los códigos es la estándar de UCI; no se confirmó en la fuente primaria de Kaggle. El umbral de glucosa (&gt; 120 mg/dL) es el de la ficha de Kaggle; esa ficha no indica unidad para Oldpeak.</p>
   </div>
 
-  <div class="bloque wide guia">
-    <h3 id="guia">Guía para no médicos: qué mide cada dato</h3>
-    <p class="g-intro">Si no eres del área de salud, esta guía explica cada dato con palabras simples y muestra qué pasó en estos 918 pacientes: qué porcentaje de cada grupo tenía enfermedad coronaria. Ojo: son pacientes que ya habían sido enviados a estudios del corazón, así que los porcentajes describen a ese grupo, no a la población general; y que dos cosas aparezcan juntas no significa que una cause la otra. Las referencias clínicas son orientativas.</p>
-    <p class="g-ley"><span class="g-k"><i class="g-kb"></i> barra: % con enfermedad coronaria</span><span class="g-k"><i class="g-kr"></i> zona gris: media global, 55 %</span></p>
-    <div class="g-lista">
-      <article class="g-item" aria-labelledby="g-Age">
-        <div class="g-txt"><h4 id="g-Age">Edad <span class="g-tec">Age</span></h4><p>Años del paciente. El riesgo de enfermedad coronaria aumenta con la edad.</p></div>
-        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="Age" aria-label="Porcentaje con enfermedad coronaria según edad"></ul></div>
+  <div class="mt-12 max-sm:overflow-x-auto">
+    <h3 id="guia" class="scroll-mt-4">Guía para no médicos: qué mide cada dato</h3>
+    <p class="max-w-measure">Si no eres del área de salud, esta guía explica cada dato con palabras simples y muestra qué pasó en estos 918 pacientes: qué porcentaje de cada grupo tenía enfermedad coronaria. Ojo: son pacientes que ya habían sido enviados a estudios del corazón, así que los porcentajes describen a ese grupo, no a la población general; y que dos cosas aparezcan juntas no significa que una cause la otra. Las referencias clínicas son orientativas.</p>
+    <p class="mb-6 flex flex-wrap gap-x-6 gap-y-1 text-[13px] text-muted"><span class="inline-flex items-center gap-2"><i class="inline-block h-2 w-[22px] rounded-xs bg-alta/85"></i> barra: % con enfermedad coronaria</span><span class="inline-flex items-center gap-2"><i class="inline-block h-2 w-[22px] rounded-xs border-r border-white/45 bg-white/14"></i> zona gris: media global, 55 %</span></p>
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-x-12 min-[1100px]:grid-cols-[repeat(2,minmax(0,1fr))]">
+      <article class="min-w-0 border-t border-line py-6" aria-labelledby="g-Age">
+        <div class="[&_em]:font-medium [&_em]:not-italic"><h4 id="g-Age" class="mb-2 text-[1.05rem] font-semibold tracking-[-.01em]">Edad <span class="ml-2 font-mono text-xs font-normal text-muted">Age</span></h4><p class="mb-2 max-w-[60ch]">Años del paciente. El riesgo de enfermedad coronaria aumenta con la edad.</p></div>
+        <div><p class="mt-3 mb-2 text-[13px] font-medium text-muted">En estos datos</p><ul class="g-bars m-0 max-w-[34rem] list-none p-0" data-var="Age" aria-label="Porcentaje con enfermedad coronaria según edad"></ul></div>
       </article>
-      <article class="g-item" aria-labelledby="g-Sex">
-        <div class="g-txt"><h4 id="g-Sex">Sexo <span class="g-tec">Sex</span></h4><p>Hombre o mujer. En este conjunto hay muchos más hombres (79 %), lo que es un sesgo de los datos.</p></div>
-        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="Sex" aria-label="Porcentaje con enfermedad coronaria según sexo"></ul></div>
+      <article class="min-w-0 border-t border-line py-6" aria-labelledby="g-Sex">
+        <div class="[&_em]:font-medium [&_em]:not-italic"><h4 id="g-Sex" class="mb-2 text-[1.05rem] font-semibold tracking-[-.01em]">Sexo <span class="ml-2 font-mono text-xs font-normal text-muted">Sex</span></h4><p class="mb-2 max-w-[60ch]">Hombre o mujer. En este conjunto hay muchos más hombres (79 %), lo que es un sesgo de los datos.</p></div>
+        <div><p class="mt-3 mb-2 text-[13px] font-medium text-muted">En estos datos</p><ul class="g-bars m-0 max-w-[34rem] list-none p-0" data-var="Sex" aria-label="Porcentaje con enfermedad coronaria según sexo"></ul></div>
       </article>
-      <article class="g-item" aria-labelledby="g-ChestPainType">
-        <div class="g-txt"><h4 id="g-ChestPainType">Tipo de dolor de pecho <span class="g-tec">ChestPainType</span></h4><p>Cómo describe el paciente su dolor. <em>Angina típica</em>: opresión en el pecho al hacer esfuerzo que cede con reposo. <em>Atípica</em>: cumple solo parte de eso. <em>No anginoso</em>: dolor que no parece venir del corazón. <em>Asintomático</em>: no refiere dolor de pecho. Llama la atención que el grupo asintomático tenga más enfermedad: en estos estudios eran pacientes enviados por otros motivos, y la enfermedad coronaria puede no doler.</p></div>
-        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="ChestPainType" aria-label="Porcentaje con enfermedad coronaria según tipo de dolor de pecho"></ul></div>
+      <article class="min-w-0 border-t border-line py-6" aria-labelledby="g-ChestPainType">
+        <div class="[&_em]:font-medium [&_em]:not-italic"><h4 id="g-ChestPainType" class="mb-2 text-[1.05rem] font-semibold tracking-[-.01em]">Tipo de dolor de pecho <span class="ml-2 font-mono text-xs font-normal text-muted">ChestPainType</span></h4><p class="mb-2 max-w-[60ch]">Cómo describe el paciente su dolor. <em>Angina típica</em>: opresión en el pecho al hacer esfuerzo que cede con reposo. <em>Atípica</em>: cumple solo parte de eso. <em>No anginoso</em>: dolor que no parece venir del corazón. <em>Asintomático</em>: no refiere dolor de pecho. Llama la atención que el grupo asintomático tenga más enfermedad: en estos estudios eran pacientes enviados por otros motivos, y la enfermedad coronaria puede no doler.</p></div>
+        <div><p class="mt-3 mb-2 text-[13px] font-medium text-muted">En estos datos</p><ul class="g-bars m-0 max-w-[34rem] list-none p-0" data-var="ChestPainType" aria-label="Porcentaje con enfermedad coronaria según tipo de dolor de pecho"></ul></div>
       </article>
-      <article class="g-item" aria-labelledby="g-RestingBP">
-        <div class="g-txt"><h4 id="g-RestingBP">Presión arterial en reposo <span class="g-tec">RestingBP</span></h4><p>La presión sistólica (el número alto), en mm Hg, medida en reposo. Como referencia general, menos de 120 se considera normal y 140 o más, presión alta.</p><p class="g-nota">Aquí la diferencia es pequeña.</p></div>
-        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="RestingBP" aria-label="Porcentaje con enfermedad coronaria según presión arterial en reposo"></ul></div>
+      <article class="min-w-0 border-t border-line py-6" aria-labelledby="g-RestingBP">
+        <div class="[&_em]:font-medium [&_em]:not-italic"><h4 id="g-RestingBP" class="mb-2 text-[1.05rem] font-semibold tracking-[-.01em]">Presión arterial en reposo <span class="ml-2 font-mono text-xs font-normal text-muted">RestingBP</span></h4><p class="mb-2 max-w-[60ch]">La presión sistólica (el número alto), en mm Hg, medida en reposo. Como referencia general, menos de 120 se considera normal y 140 o más, presión alta.</p><p class="mb-2 max-w-[60ch] text-[.88rem] text-muted">Aquí la diferencia es pequeña.</p></div>
+        <div><p class="mt-3 mb-2 text-[13px] font-medium text-muted">En estos datos</p><ul class="g-bars m-0 max-w-[34rem] list-none p-0" data-var="RestingBP" aria-label="Porcentaje con enfermedad coronaria según presión arterial en reposo"></ul></div>
       </article>
-      <article class="g-item" aria-labelledby="g-Cholesterol">
-        <div class="g-txt"><h4 id="g-Cholesterol">Colesterol <span class="g-tec">Cholesterol</span></h4><p>Colesterol total en sangre, en mg/dL. Como referencia, menos de 200 se considera deseable y 240 o más, alto. En 172 pacientes no se midió (venía como 0).</p><p class="g-nota">El grupo «no medido» tiene mucha enfermedad porque la mayoría proviene de una sola de las bases originales (la suiza, según la documentación de UCI): por eso el modelo no usa «no medido» como pista (fase 2).</p></div>
-        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="Cholesterol" aria-label="Porcentaje con enfermedad coronaria según colesterol"></ul></div>
+      <article class="min-w-0 border-t border-line py-6" aria-labelledby="g-Cholesterol">
+        <div class="[&_em]:font-medium [&_em]:not-italic"><h4 id="g-Cholesterol" class="mb-2 text-[1.05rem] font-semibold tracking-[-.01em]">Colesterol <span class="ml-2 font-mono text-xs font-normal text-muted">Cholesterol</span></h4><p class="mb-2 max-w-[60ch]">Colesterol total en sangre, en mg/dL. Como referencia, menos de 200 se considera deseable y 240 o más, alto. En 172 pacientes no se midió (venía como 0).</p><p class="mb-2 max-w-[60ch] text-[.88rem] text-muted">El grupo «no medido» tiene mucha enfermedad porque la mayoría proviene de una sola de las bases originales (la suiza, según la documentación de UCI): por eso el modelo no usa «no medido» como pista (fase 2).</p></div>
+        <div><p class="mt-3 mb-2 text-[13px] font-medium text-muted">En estos datos</p><ul class="g-bars m-0 max-w-[34rem] list-none p-0" data-var="Cholesterol" aria-label="Porcentaje con enfermedad coronaria según colesterol"></ul></div>
       </article>
-      <article class="g-item" aria-labelledby="g-FastingBS">
-        <div class="g-txt"><h4 id="g-FastingBS">Glucosa en ayunas <span class="g-tec">FastingBS</span></h4><p>Si el azúcar en sangre en ayunas superaba 120 mg/dL, una señal de posible diabetes, que daña los vasos sanguíneos.</p></div>
-        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="FastingBS" aria-label="Porcentaje con enfermedad coronaria según glucosa en ayunas"></ul></div>
+      <article class="min-w-0 border-t border-line py-6" aria-labelledby="g-FastingBS">
+        <div class="[&_em]:font-medium [&_em]:not-italic"><h4 id="g-FastingBS" class="mb-2 text-[1.05rem] font-semibold tracking-[-.01em]">Glucosa en ayunas <span class="ml-2 font-mono text-xs font-normal text-muted">FastingBS</span></h4><p class="mb-2 max-w-[60ch]">Si el azúcar en sangre en ayunas superaba 120 mg/dL, una señal de posible diabetes, que daña los vasos sanguíneos.</p></div>
+        <div><p class="mt-3 mb-2 text-[13px] font-medium text-muted">En estos datos</p><ul class="g-bars m-0 max-w-[34rem] list-none p-0" data-var="FastingBS" aria-label="Porcentaje con enfermedad coronaria según glucosa en ayunas"></ul></div>
       </article>
-      <article class="g-item" aria-labelledby="g-RestingECG">
-        <div class="g-txt"><h4 id="g-RestingECG">Electrocardiograma en reposo <span class="g-tec">RestingECG</span></h4><p>Registro eléctrico del corazón en reposo. <em>Normal</em>; <em>ST</em>: alteraciones en una parte del trazado que pueden indicar falta de oxígeno; <em>LVH</em>: signos de que la pared del ventrículo izquierdo está engrosada, a menudo por presión alta mantenida.</p></div>
-        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="RestingECG" aria-label="Porcentaje con enfermedad coronaria según electrocardiograma en reposo"></ul></div>
+      <article class="min-w-0 border-t border-line py-6" aria-labelledby="g-RestingECG">
+        <div class="[&_em]:font-medium [&_em]:not-italic"><h4 id="g-RestingECG" class="mb-2 text-[1.05rem] font-semibold tracking-[-.01em]">Electrocardiograma en reposo <span class="ml-2 font-mono text-xs font-normal text-muted">RestingECG</span></h4><p class="mb-2 max-w-[60ch]">Registro eléctrico del corazón en reposo. <em>Normal</em>; <em>ST</em>: alteraciones en una parte del trazado que pueden indicar falta de oxígeno; <em>LVH</em>: signos de que la pared del ventrículo izquierdo está engrosada, a menudo por presión alta mantenida.</p></div>
+        <div><p class="mt-3 mb-2 text-[13px] font-medium text-muted">En estos datos</p><ul class="g-bars m-0 max-w-[34rem] list-none p-0" data-var="RestingECG" aria-label="Porcentaje con enfermedad coronaria según electrocardiograma en reposo"></ul></div>
       </article>
-      <article class="g-item" aria-labelledby="g-MaxHR">
-        <div class="g-txt"><h4 id="g-MaxHR">Frecuencia cardíaca máxima <span class="g-tec">MaxHR</span></h4><p>Las pulsaciones por minuto más altas alcanzadas en una prueba de esfuerzo (caminar o pedalear con monitor). Como referencia aproximada, el máximo esperable es 220 menos la edad; un corazón con problemas suele no llegar tan alto.</p></div>
-        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="MaxHR" aria-label="Porcentaje con enfermedad coronaria según frecuencia cardíaca máxima"></ul></div>
+      <article class="min-w-0 border-t border-line py-6" aria-labelledby="g-MaxHR">
+        <div class="[&_em]:font-medium [&_em]:not-italic"><h4 id="g-MaxHR" class="mb-2 text-[1.05rem] font-semibold tracking-[-.01em]">Frecuencia cardíaca máxima <span class="ml-2 font-mono text-xs font-normal text-muted">MaxHR</span></h4><p class="mb-2 max-w-[60ch]">Las pulsaciones por minuto más altas alcanzadas en una prueba de esfuerzo (caminar o pedalear con monitor). Como referencia aproximada, el máximo esperable es 220 menos la edad; un corazón con problemas suele no llegar tan alto.</p></div>
+        <div><p class="mt-3 mb-2 text-[13px] font-medium text-muted">En estos datos</p><ul class="g-bars m-0 max-w-[34rem] list-none p-0" data-var="MaxHR" aria-label="Porcentaje con enfermedad coronaria según frecuencia cardíaca máxima"></ul></div>
       </article>
-      <article class="g-item" aria-labelledby="g-ExerciseAngina">
-        <div class="g-txt"><h4 id="g-ExerciseAngina">Angina con el ejercicio <span class="g-tec">ExerciseAngina</span></h4><p>Si apareció dolor de pecho durante la prueba de esfuerzo.</p></div>
-        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="ExerciseAngina" aria-label="Porcentaje con enfermedad coronaria según angina con el ejercicio"></ul></div>
+      <article class="min-w-0 border-t border-line py-6" aria-labelledby="g-ExerciseAngina">
+        <div class="[&_em]:font-medium [&_em]:not-italic"><h4 id="g-ExerciseAngina" class="mb-2 text-[1.05rem] font-semibold tracking-[-.01em]">Angina con el ejercicio <span class="ml-2 font-mono text-xs font-normal text-muted">ExerciseAngina</span></h4><p class="mb-2 max-w-[60ch]">Si apareció dolor de pecho durante la prueba de esfuerzo.</p></div>
+        <div><p class="mt-3 mb-2 text-[13px] font-medium text-muted">En estos datos</p><ul class="g-bars m-0 max-w-[34rem] list-none p-0" data-var="ExerciseAngina" aria-label="Porcentaje con enfermedad coronaria según angina con el ejercicio"></ul></div>
       </article>
-      <article class="g-item" aria-labelledby="g-Oldpeak">
-        <div class="g-txt"><h4 id="g-Oldpeak">Descenso del ST <span class="g-tec">Oldpeak</span></h4><p>Cuánto baja una parte del trazado del electrocardiograma (el segmento ST) con el esfuerzo respecto al reposo. Un descenso mayor sugiere que el corazón recibe menos oxígeno del que necesita.</p></div>
-        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="Oldpeak" aria-label="Porcentaje con enfermedad coronaria según descenso del st"></ul></div>
+      <article class="min-w-0 border-t border-line py-6" aria-labelledby="g-Oldpeak">
+        <div class="[&_em]:font-medium [&_em]:not-italic"><h4 id="g-Oldpeak" class="mb-2 text-[1.05rem] font-semibold tracking-[-.01em]">Descenso del ST <span class="ml-2 font-mono text-xs font-normal text-muted">Oldpeak</span></h4><p class="mb-2 max-w-[60ch]">Cuánto baja una parte del trazado del electrocardiograma (el segmento ST) con el esfuerzo respecto al reposo. Un descenso mayor sugiere que el corazón recibe menos oxígeno del que necesita.</p></div>
+        <div><p class="mt-3 mb-2 text-[13px] font-medium text-muted">En estos datos</p><ul class="g-bars m-0 max-w-[34rem] list-none p-0" data-var="Oldpeak" aria-label="Porcentaje con enfermedad coronaria según descenso del st"></ul></div>
       </article>
-      <article class="g-item" aria-labelledby="g-ST_Slope">
-        <div class="g-txt"><h4 id="g-ST_Slope">Pendiente del ST <span class="g-tec">ST_Slope</span></h4><p>La forma de ese segmento en el pico del esfuerzo. <em>Ascendente</em> suele ser la respuesta normal; <em>plana</em> o <em>descendente</em> se asocian a falta de oxígeno en el corazón.</p></div>
-        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="ST_Slope" aria-label="Porcentaje con enfermedad coronaria según pendiente del st"></ul></div>
+      <article class="min-w-0 border-t border-line py-6" aria-labelledby="g-ST_Slope">
+        <div class="[&_em]:font-medium [&_em]:not-italic"><h4 id="g-ST_Slope" class="mb-2 text-[1.05rem] font-semibold tracking-[-.01em]">Pendiente del ST <span class="ml-2 font-mono text-xs font-normal text-muted">ST_Slope</span></h4><p class="mb-2 max-w-[60ch]">La forma de ese segmento en el pico del esfuerzo. <em>Ascendente</em> suele ser la respuesta normal; <em>plana</em> o <em>descendente</em> se asocian a falta de oxígeno en el corazón.</p></div>
+        <div><p class="mt-3 mb-2 text-[13px] font-medium text-muted">En estos datos</p><ul class="g-bars m-0 max-w-[34rem] list-none p-0" data-var="ST_Slope" aria-label="Porcentaje con enfermedad coronaria según pendiente del st"></ul></div>
       </article>
     </div>
-    <p class="g-fin">Ninguna variable decide sola: el árbol de la fase 5 combina varias, y aun así se equivoca en 1 de cada 5 enfermos (fase 4).</p>
+    <p class="mt-6 max-w-measure border-t border-line-strong pt-4 font-medium">Ninguna variable decide sola: el árbol de la fase 5 combina varias, y aun así se equivoca en 1 de cada 5 enfermos (fase 4).</p>
     <script type="application/json" id="guia-datos">{
  "media": 55,
  "variables": {
@@ -381,262 +381,262 @@
 </section>
 
 <!-- 3. PREPARACIÓN -->
-<section id="fase-2" class="sec vista" hidden>
-  <div class="hd"><h2 tabindex="-1">Preparación</h2><p>Fase 2 de CRISP-ML(Q): preparación de los datos. A la izquierda, qué se hace y por qué; a la derecha, el código que lo hace.</p></div>
-  <div class="doc">
-    <div class="fila">
-      <div class="exp"><p><strong>Ceros que son faltantes.</strong> <code>Cholesterol = 0</code> en 172 filas (19 %) y <code>RestingBP = 0</code> en una fila no son mediciones posibles: se convierten en valores faltantes. Dejarlos como 0 haría creer al modelo que existen pacientes con colesterol nulo.</p></div>
-      <div class="cod">
-        <figure class="code"><figcaption><span class="src">train.py · líneas 36–38</span><button type="button" class="copiar">Copiar</button></figcaption><pre tabindex="0"><code data-source="train.py" data-lines="36-38"># regla fija: 0 en estas columnas es un valor faltante
+<section id="fase-2" class="mx-auto w-(--w) pt-18 max-sm:pt-12" hidden>
+  <div class="mb-8"><h2 tabindex="-1" class="focus:outline-none">Preparación</h2><p class="mb-0 max-w-measure text-muted">Fase 2 de CRISP-ML(Q): preparación de los datos. A la izquierda, qué se hace y por qué; a la derecha, el código que lo hace.</p></div>
+  <div class="mt-0 flex flex-col">
+    <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-4 border-t border-line py-6 last:border-b min-[1100px]:grid-cols-[minmax(0,52ch)_minmax(0,1fr)]">
+      <div class="max-w-[62ch] min-[1100px]:max-w-none"><p class="mb-0"><strong>Ceros que son faltantes.</strong> <code>Cholesterol = 0</code> en 172 filas (19 %) y <code>RestingBP = 0</code> en una fila no son mediciones posibles: se convierten en valores faltantes. Dejarlos como 0 haría creer al modelo que existen pacientes con colesterol nulo.</p></div>
+      <div class="flex min-w-0 flex-col gap-3">
+        <figure class="code"><figcaption><span class="src">train.py · líneas 36–38</span><button type="button" class="copiar btn min-h-7 bg-transparent px-3 py-0 text-[12px] text-muted max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-2 max-sm:after:content-[''] [&.ok]:border-baja-b [&.ok]:text-baja">Copiar</button></figcaption><pre tabindex="0"><code data-source="train.py" data-lines="36-38"># regla fija: 0 en estas columnas es un valor faltante
 for col in ("Cholesterol", "RestingBP"):
     df[col] = df[col].replace(0, np.nan)</code></pre></figure>
-        <figure class="code"><figcaption><span class="src">verificación (pandas)</span><button type="button" class="copiar">Copiar</button></figcaption><pre tabindex="0"><code data-source="pandas">df = pd.read_csv("data/raw/heart.csv")
+        <figure class="code"><figcaption><span class="src">verificación (pandas)</span><button type="button" class="copiar btn min-h-7 bg-transparent px-3 py-0 text-[12px] text-muted max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-2 max-sm:after:content-[''] [&.ok]:border-baja-b [&.ok]:text-baja">Copiar</button></figcaption><pre tabindex="0"><code data-source="pandas">df = pd.read_csv("data/raw/heart.csv")
 (df.Cholesterol == 0).sum()  # → 172
 (df.RestingBP == 0).sum()  # → 1</code></pre></figure>
       </div>
     </div>
-    <div class="fila">
-      <div class="exp"><p><strong>Imputación por mediana, dentro del Pipeline.</strong> La mediana se calcula solo con los datos de entrenamiento y se aplica igual a prueba y a los casos nuevos de la API, así no se filtra información del test.</p></div>
-      <div class="cod">
-        <figure class="code"><figcaption><span class="src">train.py · líneas 47–49, 52</span><button type="button" class="copiar">Copiar</button></figcaption><pre tabindex="0"><code data-source="train.py" data-lines="47-49,52">def build_pipeline():
+    <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-4 border-t border-line py-6 last:border-b min-[1100px]:grid-cols-[minmax(0,52ch)_minmax(0,1fr)]">
+      <div class="max-w-[62ch] min-[1100px]:max-w-none"><p class="mb-0"><strong>Imputación por mediana, dentro del Pipeline.</strong> La mediana se calcula solo con los datos de entrenamiento y se aplica igual a prueba y a los casos nuevos de la API, así no se filtra información del test.</p></div>
+      <div class="flex min-w-0 flex-col gap-3">
+        <figure class="code"><figcaption><span class="src">train.py · líneas 47–49, 52</span><button type="button" class="copiar btn min-h-7 bg-transparent px-3 py-0 text-[12px] text-muted max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-2 max-sm:after:content-[''] [&.ok]:border-baja-b [&.ok]:text-baja">Copiar</button></figcaption><pre tabindex="0"><code data-source="train.py" data-lines="47-49,52">def build_pipeline():
     prep = ColumnTransformer(
         [("num", SimpleImputer(strategy="median"), NUM),
 …
     return Pipeline([("prep", prep), ("tree", DecisionTreeClassifier(random_state=RANDOM_STATE))])</code></pre></figure>
       </div>
     </div>
-    <div class="fila">
-      <div class="exp"><p><strong>Sin indicador de «faltante».</strong> Los ceros se concentran en una sola fuente (Suiza), que además tiene mucha enfermedad. Un indicador enseñaría al modelo un artefacto de recolección («de dónde vino el dato») y no algo clínico.</p></div>
-      <div class="cod">
-        <figure class="code"><figcaption><span class="src">train.py · líneas 23–24</span><button type="button" class="copiar">Copiar</button></figcaption><pre tabindex="0"><code data-source="train.py" data-lines="23-24">NUM = ["Age", "RestingBP", "Cholesterol", "FastingBS", "MaxHR", "Oldpeak"]
+    <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-4 border-t border-line py-6 last:border-b min-[1100px]:grid-cols-[minmax(0,52ch)_minmax(0,1fr)]">
+      <div class="max-w-[62ch] min-[1100px]:max-w-none"><p class="mb-0"><strong>Sin indicador de «faltante».</strong> Los ceros se concentran en una sola fuente (Suiza), que además tiene mucha enfermedad. Un indicador enseñaría al modelo un artefacto de recolección («de dónde vino el dato») y no algo clínico.</p></div>
+      <div class="flex min-w-0 flex-col gap-3">
+        <figure class="code"><figcaption><span class="src">train.py · líneas 23–24</span><button type="button" class="copiar btn min-h-7 bg-transparent px-3 py-0 text-[12px] text-muted max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-2 max-sm:after:content-[''] [&.ok]:border-baja-b [&.ok]:text-baja">Copiar</button></figcaption><pre tabindex="0"><code data-source="train.py" data-lines="23-24">NUM = ["Age", "RestingBP", "Cholesterol", "FastingBS", "MaxHR", "Oldpeak"]
 CAT = ["Sex", "ChestPainType", "RestingECG", "ExerciseAngina", "ST_Slope"]</code></pre></figure>
       </div>
     </div>
-    <div class="fila">
-      <div class="exp"><p><strong>Variables categóricas con one-hot.</strong> Cada categoría pasa a una columna 0/1; por eso los nodos del árbol preguntan, por ejemplo, «Pendiente ST = ascendente» (técnicamente <code>ST_Slope = Up</code>).</p></div>
-      <div class="cod">
-        <figure class="code"><figcaption><span class="src">train.py · líneas 48–51</span><button type="button" class="copiar">Copiar</button></figcaption><pre tabindex="0"><code data-source="train.py" data-lines="48-51">prep = ColumnTransformer(
+    <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-4 border-t border-line py-6 last:border-b min-[1100px]:grid-cols-[minmax(0,52ch)_minmax(0,1fr)]">
+      <div class="max-w-[62ch] min-[1100px]:max-w-none"><p class="mb-0"><strong>Variables categóricas con one-hot.</strong> Cada categoría pasa a una columna 0/1; por eso los nodos del árbol preguntan, por ejemplo, «Pendiente ST = ascendente» (técnicamente <code>ST_Slope = Up</code>).</p></div>
+      <div class="flex min-w-0 flex-col gap-3">
+        <figure class="code"><figcaption><span class="src">train.py · líneas 48–51</span><button type="button" class="copiar btn min-h-7 bg-transparent px-3 py-0 text-[12px] text-muted max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-2 max-sm:after:content-[''] [&.ok]:border-baja-b [&.ok]:text-baja">Copiar</button></figcaption><pre tabindex="0"><code data-source="train.py" data-lines="48-51">prep = ColumnTransformer(
     [("num", SimpleImputer(strategy="median"), NUM),
      ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), CAT)],
     verbose_feature_names_out=False)</code></pre></figure>
       </div>
     </div>
-    <div class="fila">
-      <div class="exp"><p><strong>Sin escalado.</strong> El árbol corta por umbrales y es invariante a transformaciones monótonas (cambiar la escala de la edad no cambia dónde corta). El Pipeline del árbol no incluye ningún escalador.</p></div>
-      <div class="cod">
-        <figure class="code"><figcaption><span class="src">train.py · línea 52</span><button type="button" class="copiar">Copiar</button></figcaption><pre tabindex="0"><code data-source="train.py" data-lines="52">return Pipeline([("prep", prep), ("tree", DecisionTreeClassifier(random_state=RANDOM_STATE))])</code></pre></figure>
+    <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-4 border-t border-line py-6 last:border-b min-[1100px]:grid-cols-[minmax(0,52ch)_minmax(0,1fr)]">
+      <div class="max-w-[62ch] min-[1100px]:max-w-none"><p class="mb-0"><strong>Sin escalado.</strong> El árbol corta por umbrales y es invariante a transformaciones monótonas (cambiar la escala de la edad no cambia dónde corta). El Pipeline del árbol no incluye ningún escalador.</p></div>
+      <div class="flex min-w-0 flex-col gap-3">
+        <figure class="code"><figcaption><span class="src">train.py · línea 52</span><button type="button" class="copiar btn min-h-7 bg-transparent px-3 py-0 text-[12px] text-muted max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-2 max-sm:after:content-[''] [&.ok]:border-baja-b [&.ok]:text-baja">Copiar</button></figcaption><pre tabindex="0"><code data-source="train.py" data-lines="52">return Pipeline([("prep", prep), ("tree", DecisionTreeClassifier(random_state=RANDOM_STATE))])</code></pre></figure>
       </div>
     </div>
-    <div class="fila">
-      <div class="exp"><p><strong>Partición estratificada antes de ajustar.</strong> 80 % entrenamiento (<span data-b="n_train" data-d="0"></span> pacientes) y 20 % prueba (<span data-b="n_test" data-d="0"></span>), conservando la proporción de enfermos. Ninguna decisión posterior mira el test.</p></div>
-      <div class="cod">
-        <figure class="code"><figcaption><span class="src">train.py · líneas 42–44</span><button type="button" class="copiar">Copiar</button></figcaption><pre tabindex="0"><code data-source="train.py" data-lines="42-44">def split(df):
+    <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-4 border-t border-line py-6 last:border-b min-[1100px]:grid-cols-[minmax(0,52ch)_minmax(0,1fr)]">
+      <div class="max-w-[62ch] min-[1100px]:max-w-none"><p class="mb-0"><strong>Partición estratificada antes de ajustar.</strong> 80 % entrenamiento (<span class="font-mono text-[.94em] tabular-nums" data-b="n_train" data-d="0"></span> pacientes) y 20 % prueba (<span class="font-mono text-[.94em] tabular-nums" data-b="n_test" data-d="0"></span>), conservando la proporción de enfermos. Ninguna decisión posterior mira el test.</p></div>
+      <div class="flex min-w-0 flex-col gap-3">
+        <figure class="code"><figcaption><span class="src">train.py · líneas 42–44</span><button type="button" class="copiar btn min-h-7 bg-transparent px-3 py-0 text-[12px] text-muted max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-2 max-sm:after:content-[''] [&.ok]:border-baja-b [&.ok]:text-baja">Copiar</button></figcaption><pre tabindex="0"><code data-source="train.py" data-lines="42-44">def split(df):
     X, y = df[NUM + CAT], df[TARGET]
     return train_test_split(X, y, test_size=0.2, stratify=y, random_state=RANDOM_STATE)</code></pre></figure>
       </div>
     </div>
-    <div class="fila">
-      <div class="exp"><p><strong>Oldpeak negativo.</strong> 13 filas tienen valores negativos; se conservan, porque una depresión negativa equivale a elevación del ST y es posible.</p></div>
-      <div class="cod">
-        <figure class="code"><figcaption><span class="src">verificación (pandas)</span><button type="button" class="copiar">Copiar</button></figcaption><pre tabindex="0"><code data-source="pandas">df = pd.read_csv("data/raw/heart.csv")
+    <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-4 border-t border-line py-6 last:border-b min-[1100px]:grid-cols-[minmax(0,52ch)_minmax(0,1fr)]">
+      <div class="max-w-[62ch] min-[1100px]:max-w-none"><p class="mb-0"><strong>Oldpeak negativo.</strong> 13 filas tienen valores negativos; se conservan, porque una depresión negativa equivale a elevación del ST y es posible.</p></div>
+      <div class="flex min-w-0 flex-col gap-3">
+        <figure class="code"><figcaption><span class="src">verificación (pandas)</span><button type="button" class="copiar btn min-h-7 bg-transparent px-3 py-0 text-[12px] text-muted max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-2 max-sm:after:content-[''] [&.ok]:border-baja-b [&.ok]:text-baja">Copiar</button></figcaption><pre tabindex="0"><code data-source="pandas">df = pd.read_csv("data/raw/heart.csv")
 (df.Oldpeak &lt; 0).sum()  # → 13</code></pre></figure>
       </div>
     </div>
-    <div class="fila">
-      <div class="exp"><p><strong>79 % de los pacientes son hombres.</strong> El modelo aprendió de una población muy masculina: es un sesgo que se retoma en la fase 6.</p></div>
-      <div class="cod">
-        <figure class="code"><figcaption><span class="src">verificación (pandas)</span><button type="button" class="copiar">Copiar</button></figcaption><pre tabindex="0"><code data-source="pandas">df = pd.read_csv("data/raw/heart.csv")
+    <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-4 border-t border-line py-6 last:border-b min-[1100px]:grid-cols-[minmax(0,52ch)_minmax(0,1fr)]">
+      <div class="max-w-[62ch] min-[1100px]:max-w-none"><p class="mb-0"><strong>79 % de los pacientes son hombres.</strong> El modelo aprendió de una población muy masculina: es un sesgo que se retoma en la fase 6.</p></div>
+      <div class="flex min-w-0 flex-col gap-3">
+        <figure class="code"><figcaption><span class="src">verificación (pandas)</span><button type="button" class="copiar btn min-h-7 bg-transparent px-3 py-0 text-[12px] text-muted max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-2 max-sm:after:content-[''] [&.ok]:border-baja-b [&.ok]:text-baja">Copiar</button></figcaption><pre tabindex="0"><code data-source="pandas">df = pd.read_csv("data/raw/heart.csv")
 (df.Sex == "M").mean().round(2)  # → 0.79</code></pre></figure>
       </div>
     </div>
   </div>
-  <aside class="qa" aria-labelledby="qa2-t" aria-describedby="qa2-d">
-    <h3 id="qa2-t">Control de calidad · fase 2</h3>
-    <p id="qa2-d">Se verificó que no quedan datos faltantes tras la preparación, que la variable a predecir no se usa como entrada y que ningún paciente está a la vez en entrenamiento y en prueba.</p>
-    <ul id="qa-f2"><li class="pend">Verificando…</li></ul>
+  <aside class="qa rounded-panel border border-line bg-surface px-6 py-4 mt-12" aria-labelledby="qa2-t" aria-describedby="qa2-d">
+    <h3 id="qa2-t" class="mb-2 text-[.95rem] font-medium text-muted">Control de calidad · fase 2</h3>
+    <p id="qa2-d" class="mb-3 text-[.9rem] text-muted">Se verificó que no quedan datos faltantes tras la preparación, que la variable a predecir no se usa como entrada y que ningún paciente está a la vez en entrenamiento y en prueba.</p>
+    <ul id="qa-f2" class="mb-0 list-none p-0 text-[.92rem]"><li class="pend mb-1 flex items-start gap-2 text-muted">Verificando…</li></ul>
   </aside>
-  <p class="sr" id="copiado" role="status" aria-live="polite"></p>
+  <p class="sr-only" id="copiado" role="status" aria-live="polite"></p>
 </section>
 
 <!-- 4. MODELO -->
-<section id="fase-3" class="sec vista" hidden>
-  <div class="hd"><h2 tabindex="-1">Modelo</h2><p>Fase 3 de CRISP-ML(Q): modelado.</p></div>
-  <div class="split">
-    <div class="prose">
+<section id="fase-3" class="mx-auto w-(--w) pt-18 max-sm:pt-12" hidden>
+  <div class="mb-8"><h2 tabindex="-1" class="focus:outline-none">Modelo</h2><p class="mb-0 max-w-measure text-muted">Fase 3 de CRISP-ML(Q): modelado.</p></div>
+  <div class="mt-0 grid grid-cols-[minmax(0,1fr)] items-start justify-between gap-x-12 gap-y-8 min-[1001px]:grid-cols-[minmax(0,70ch)_minmax(18rem,26rem)]">
+    <div class="max-w-measure [&>:last-child]:mb-0">
       <p>El modelo es un árbol de decisión (<code>DecisionTreeClassifier</code>). Se buscaron sus hiperparámetros con validación cruzada de 5 particiones solo sobre el entrenamiento (profundidad 3 a 5, mínimo de pacientes por hoja 1, 5 o 10), optimizando el recall de la clase enferma.</p>
-      <p>Mejores parámetros: profundidad máxima <strong data-b="best_params.tree__max_depth" data-d="0"></strong> y mínimo de <strong data-b="best_params.tree__min_samples_leaf" data-d="0"></strong> pacientes por hoja. Recall en validación cruzada: <span data-b="cv_recall.mean" data-d="3"></span> ± <span data-b="cv_recall.std" data-d="3"></span>.</p>
-      <p><strong>Umbral de decisión: <span data-b="threshold" data-d="2"></span>.</strong> Se clasifica como enfermo si la probabilidad estimada es ≥ ese umbral. Se eligió el mayor umbral cuyo recall, medido con predicciones fuera de muestra (validación cruzada) sobre el entrenamiento, fuera ≥ 0,90; resultó en un recall de <span data-b="oof_recall_at_threshold" data-d="3"></span>. Bajar el umbral de 0,5 sube el recall a costa de la precisión.</p>
-      <p>La probabilidad es la proporción de pacientes enfermos del entrenamiento que llegaron a la misma hoja; por eso hay pocos valores distintos. Se informan tres bandas: <strong>alta</strong> (≥ <span id="band-high"></span>), <strong>media</strong> (desde el umbral hasta la banda alta) y <strong>baja</strong> (por debajo del umbral).</p>
+      <p>Mejores parámetros: profundidad máxima <strong class="font-mono text-[.94em] tabular-nums" data-b="best_params.tree__max_depth" data-d="0"></strong> y mínimo de <strong class="font-mono text-[.94em] tabular-nums" data-b="best_params.tree__min_samples_leaf" data-d="0"></strong> pacientes por hoja. Recall en validación cruzada: <span class="font-mono text-[.94em] tabular-nums" data-b="cv_recall.mean" data-d="3"></span> ± <span class="font-mono text-[.94em] tabular-nums" data-b="cv_recall.std" data-d="3"></span>.</p>
+      <p><strong>Umbral de decisión: <span class="font-mono text-[.94em] tabular-nums" data-b="threshold" data-d="2"></span>.</strong> Se clasifica como enfermo si la probabilidad estimada es ≥ ese umbral. Se eligió el mayor umbral cuyo recall, medido con predicciones fuera de muestra (validación cruzada) sobre el entrenamiento, fuera ≥ 0,90; resultó en un recall de <span class="font-mono text-[.94em] tabular-nums" data-b="oof_recall_at_threshold" data-d="3"></span>. Bajar el umbral de 0,5 sube el recall a costa de la precisión.</p>
+      <p>La probabilidad es la proporción de pacientes enfermos del entrenamiento que llegaron a la misma hoja; por eso hay pocos valores distintos. Se informan tres bandas: <strong>alta</strong> (≥ <span class="font-mono text-[.94em] tabular-nums" id="band-high"></span>), <strong>media</strong> (desde el umbral hasta la banda alta) y <strong>baja</strong> (por debajo del umbral).</p>
     </div>
-    <div class="side">
-      <p class="nota-test"><strong>Nota de transparencia.</strong> <span id="nota-test"></span></p>
-      <aside class="qa" aria-labelledby="qa3-t" aria-describedby="qa3-d">
-        <h3 id="qa3-t">Control de calidad · fase 3</h3>
-        <p id="qa3-d">Se fijó la semilla aleatoria (random_state = 42) para que el entrenamiento produzca siempre el mismo resultado; además, la profundidad está en el rango buscado y el umbral se calculó solo con entrenamiento.</p>
-        <ul id="qa-f3"><li class="pend">Verificando…</li></ul>
+    <div class="[&>:last-child]:mb-0">
+      <p class="rounded-panel border border-line bg-surface px-6 py-4"><strong>Nota de transparencia.</strong> <span id="nota-test"></span></p>
+      <aside class="qa rounded-panel border border-line bg-surface px-6 py-4 mt-6" aria-labelledby="qa3-t" aria-describedby="qa3-d">
+        <h3 id="qa3-t" class="mb-2 text-[.95rem] font-medium text-muted">Control de calidad · fase 3</h3>
+        <p id="qa3-d" class="mb-3 text-[.9rem] text-muted">Se fijó la semilla aleatoria (random_state = 42) para que el entrenamiento produzca siempre el mismo resultado; además, la profundidad está en el rango buscado y el umbral se calculó solo con entrenamiento.</p>
+        <ul id="qa-f3" class="mb-0 list-none p-0 text-[.92rem]"><li class="pend mb-1 flex items-start gap-2 text-muted">Verificando…</li></ul>
       </aside>
     </div>
   </div>
 
-  <div class="bloque wide">
+  <div class="mt-12 max-sm:overflow-x-auto">
     <h3>Alternativas consideradas</h3>
-    <table id="alt" class="data num">
+    <table id="alt" class="[&_td:not(:first-child)]:text-right [&_td:not(:first-child)]:font-mono [&_td:not(:first-child)]:tabular-nums [&_thead_th:not(:first-child)]:text-right">
       <caption>Validación cruzada de 5 particiones, solo con datos de entrenamiento</caption>
       <thead><tr><th scope="col">Modelo</th><th scope="col">Recall</th><th scope="col">Precisión</th><th scope="col">AUC</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
-  <div class="prose">
+  <div class="mt-12 max-w-measure [&>:last-child]:mb-0">
     <p><strong>Por qué un árbol.</strong> No se eligió por rendimiento: la regresión logística y el random forest tienen mejor AUC, y el random forest también mejor recall. Se eligió por legibilidad: la ruta que sigue un paciente se puede mostrar nodo por nodo y un médico puede discutir cada corte. El costo es una pequeña pérdida de AUC. No es un tema de «demasiadas variables»: 11 variables son manejables para una regresión logística.</p>
     <p>El árbol completo, con 31 nodos y 16 hojas, se ve en la <a href="#fase-5">fase 5</a>: allí se puede ver el árbol en acción y cómo se ilumina la ruta de cada paciente.</p>
   </div>
 </section>
 
 <!-- 5. EVALUACIÓN -->
-<section id="fase-4" class="sec vista" hidden>
-  <div class="hd"><h2 tabindex="-1">Evaluación</h2><p>Fase 4 de CRISP-ML(Q): evaluación.</p></div>
-  <div class="prose">
-    <p>Se evaluó una sola vez sobre el conjunto de prueba (<span data-b="n_test" data-d="0"></span> pacientes, que el modelo no vio al entrenar).</p>
-    <div class="veredicto" id="veredicto" aria-live="polite">
-      <p class="v-tit" id="v-tit">Cargando…</p>
+<section id="fase-4" class="mx-auto w-(--w) pt-18 max-sm:pt-12" hidden>
+  <div class="mb-8"><h2 tabindex="-1" class="focus:outline-none">Evaluación</h2><p class="mb-0 max-w-measure text-muted">Fase 4 de CRISP-ML(Q): evaluación.</p></div>
+  <div class="max-w-measure [&>:last-child]:mb-0">
+    <p>Se evaluó una sola vez sobre el conjunto de prueba (<span class="font-mono text-[.94em] tabular-nums" data-b="n_test" data-d="0"></span> pacientes, que el modelo no vio al entrenar).</p>
+    <div class="veredicto mt-6 rounded-panel border border-line-strong bg-surface px-6 py-4 [&>p:last-child]:mb-0" id="veredicto" aria-live="polite">
+      <p class="mb-1 text-[1.6rem] font-semibold tracking-[-.02em]" id="v-tit">Cargando…</p>
       <p id="v-txt"></p>
     </div>
   </div>
 
-  <div class="eval bloque">
-    <div class="wide">
-      <table class="data num" id="metricas">
+  <div class="mt-12 grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-8 min-[1001px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <div class="max-sm:overflow-x-auto">
+      <table class="[&_td:not(:first-child)]:text-right [&_td:not(:first-child)]:font-mono [&_td:not(:first-child)]:tabular-nums [&_thead_th:not(:first-child)]:text-right" id="metricas">
         <caption>Métricas en el conjunto de prueba</caption>
-        <thead><tr><th scope="col">Métrica</th><th scope="col">Con umbral <span data-b="threshold" data-d="2"></span></th><th scope="col">Con umbral 0,5</th></tr></thead>
+        <thead><tr><th scope="col">Métrica</th><th scope="col">Con umbral <span class="font-mono text-[.94em] tabular-nums" data-b="threshold" data-d="2"></span></th><th scope="col">Con umbral 0,5</th></tr></thead>
         <tbody></tbody>
       </table>
-      <p class="nota">Con el umbral 0,5 el recall tampoco cumple; el umbral ayudó, pero no lo suficiente.</p>
+      <p class="text-[.88rem] text-muted">Con el umbral 0,5 el recall tampoco cumple; el umbral ayudó, pero no lo suficiente.</p>
     </div>
-    <div class="cm-row" id="cms"></div>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] gap-8" id="cms"></div>
   </div>
 
-  <div class="prose">
+  <div class="mt-12 max-w-measure [&>:last-child]:mb-0">
     <h3>Qué significan los falsos negativos</h3>
-    <p><span id="fn-n"></span> de <span id="pos-n"></span> pacientes enfermos (≈ <span id="fn-pct"></span>) quedaron clasificados como sanos. Con estos datos el modelo <strong>no sirve para descartar a nadie</strong>: una recomendación de «chequeo rutinario» no excluye enfermedad. En un problema clínico el falso negativo es el error más caro.</p>
+    <p><span class="font-mono text-[.94em] tabular-nums" id="fn-n"></span> de <span class="font-mono text-[.94em] tabular-nums" id="pos-n"></span> pacientes enfermos (≈ <span class="font-mono text-[.94em] tabular-nums" id="fn-pct"></span>) quedaron clasificados como sanos. Con estos datos el modelo <strong>no sirve para descartar a nadie</strong>: una recomendación de «chequeo rutinario» no excluye enfermedad. En un problema clínico el falso negativo es el error más caro.</p>
     <p>El recall en validación cruzada (0,88 a 0,90) fue mayor que en prueba (0,82). La prueba es pequeña (102 enfermos), por lo que la incertidumbre es de unos ±0,04: no se puede afirmar que el verdadero recall esté por debajo o por encima de 0,85, pero el criterio no se cumplió y no se modificó a posteriori. Tampoco se siguió ajustando contra el test, porque eso lo invalidaría.</p>
   </div>
-  <aside class="qa" aria-labelledby="qa4-t" aria-describedby="qa4-d">
-    <h3 id="qa4-t">Control de calidad · fase 4</h3>
-    <p id="qa4-d">El modelo se evaluó con datos que no se usaron en el entrenamiento (20 % de prueba, separado antes de ajustar). Se recalculan, a partir de la matriz de confusión, el tamaño del test y el recall que se muestran arriba.</p>
-    <ul id="qa-f4"><li class="pend">Verificando…</li></ul>
+  <aside class="qa rounded-panel border border-line bg-surface px-6 py-4 mt-12" aria-labelledby="qa4-t" aria-describedby="qa4-d">
+    <h3 id="qa4-t" class="mb-2 text-[.95rem] font-medium text-muted">Control de calidad · fase 4</h3>
+    <p id="qa4-d" class="mb-3 text-[.9rem] text-muted">El modelo se evaluó con datos que no se usaron en el entrenamiento (20 % de prueba, separado antes de ajustar). Se recalculan, a partir de la matriz de confusión, el tamaño del test y el recall que se muestran arriba.</p>
+    <ul id="qa-f4" class="mb-0 list-none p-0 text-[.92rem]"><li class="pend mb-1 flex items-start gap-2 text-muted">Verificando…</li></ul>
   </aside>
 </section>
 
 <!-- 6. PROBAR -->
-<section id="fase-5" class="sec vista f5" hidden>
-  <div class="hd"><h2 tabindex="-1">Probar el modelo</h2><p>Fase 5 de CRISP-ML(Q): despliegue. Ingresa los datos de un paciente o carga uno de los tres casos de ejemplo.</p><details class="como"><summary>Cómo funciona</summary><div class="tip">
+<section id="fase-5" class="f5 mx-auto w-(--w) pt-18 max-sm:pt-12 desk:grid desk:min-h-0 desk:flex-[1_1_0] desk:grid-rows-[auto_minmax(0,1fr)_auto] desk:gap-(--gy) desk:py-[clamp(6px,1.2vh,14px)] desk:text-(length:--fs) desk:leading-normal desk:[--pb:var(--gy)]" hidden>
+  <div class="mb-8 desk:relative desk:m-0 desk:flex desk:flex-wrap desk:items-baseline desk:gap-x-(--gx) desk:gap-y-0.5"><h2 tabindex="-1" class="focus:outline-none desk:m-0 desk:text-[clamp(1.25rem,.9rem_+_1.2vh,1.7rem)]">Probar el modelo</h2><p class="mb-0 max-w-measure text-muted desk:max-w-none">Fase 5 de CRISP-ML(Q): despliegue. Ingresa los datos de un paciente o carga uno de los tres casos de ejemplo.</p><details class="group/d"><summary class="group-open/d:border-text inline-flex min-h-7 cursor-pointer list-none items-center gap-2 rounded-ctl border border-line-strong px-3 text-[13px] text-text before:inline-grid before:size-4 before:place-items-center before:rounded-full before:bg-surface-2 before:text-[11px] before:font-semibold before:text-muted before:content-['?'] [&::-webkit-details-marker]:hidden relative max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-2 max-sm:after:content-['']">Cómo funciona</summary><div class="mt-2 mb-4 max-w-measure [&_p]:mb-2 desk:hidden desk:group-open/d:block desk:absolute desk:top-[calc(100%+4px)] desk:z-20 desk:m-0 desk:w-[max(100%,380px)] desk:max-w-none desk:rounded-panel desk:border desk:border-line-strong desk:bg-surface-2 desk:p-3 desk:text-[13px] desk:leading-[1.45] desk:shadow-[0_16px_40px_rgba(0,0,0,.55)] desk:[&_p]:mb-1.5 desk:[&_p]:text-[13px] desk:[&_p:last-child]:mb-0 desk:right-0 desk:left-auto desk:w-[min(560px,60vw)]">
     <p>1. Elige un caso de ejemplo o escribe los datos de un paciente y pulsa «Predecir» (o Enter).</p>
     <p>2. El servidor evalúa el árbol y envía la ruta paso a paso; se resalta en el árbol (en el centro en pantallas anchas, debajo en el móvil) y se lista a la derecha.</p>
     <p>3. Al final verás la probabilidad, la banda y la recomendación. Puedes marcar si fue «correcta» o «errada»: se guarda sin nombre ni IP, solo para asociar tu respuesta a la predicción.</p>
     <p>Puedes elegir otro caso en cualquier momento (cancela el anterior) o usar «Limpiar» para empezar de cero.</p>
   </div></details></div>
 
-  <div class="play">
-  <div class="play-l">
-  <h3>Casos de ejemplo</h3>
-  <div class="botones" id="casos">
-    <button type="button" data-banda="alta">Caso 1 · banda alta</button>
-    <button type="button" data-banda="media">Caso 2 · banda media</button>
-    <button type="button" data-banda="baja">Caso 3 · banda baja</button>
+  <div class="play mt-0 grid grid-cols-[minmax(0,1fr)] gap-4 [&>div]:min-w-0 desk:min-h-0 desk:grid-cols-[var(--sw)_minmax(0,1fr)_var(--sw)] desk:gap-(--gx) desk:[&>div]:flex desk:[&>div]:min-h-0 desk:[&>div]:flex-col">
+  <div class="play-l desk:relative">
+  <h3 class="mt-0 desk:sr-only">Casos de ejemplo</h3>
+  <div class="mb-4 flex flex-wrap gap-2 desk:mb-(--gy) desk:grid desk:grid-cols-3 desk:gap-1.5" id="casos">
+    <button type="button" class="btn desk:px-1.5 desk:py-1 desk:text-[13px] desk:leading-[1.2]" data-banda="alta">Caso 1 · banda alta</button>
+    <button type="button" class="btn desk:px-1.5 desk:py-1 desk:text-[13px] desk:leading-[1.2]" data-banda="media">Caso 2 · banda media</button>
+    <button type="button" class="btn desk:px-1.5 desk:py-1 desk:text-[13px] desk:leading-[1.2]" data-banda="baja">Caso 3 · banda baja</button>
   </div>
 
-  <div class="h3row"><h3>Datos del paciente</h3>
-<details class="caso-d" id="caso-d"><summary>Sobre este caso</summary><div class="tip">
+  <div class="flex flex-wrap items-baseline justify-between gap-3 desk:mb-px desk:gap-y-0"><h3 class="mt-0 desk:m-0 desk:text-[14px] desk:leading-[1.2]">Datos del paciente</h3>
+<details class="group/d desk:relative" id="caso-d"><summary class="group-open/d:border-text inline-flex min-h-7 cursor-pointer list-none items-center gap-2 rounded-ctl border border-line-strong px-3 text-[13px] text-text before:inline-grid before:size-4 before:place-items-center before:rounded-full before:bg-surface-2 before:text-[11px] before:font-semibold before:text-muted before:content-['?'] [&::-webkit-details-marker]:hidden relative max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-2 max-sm:after:content-[''] mb-2 desk:m-0">Sobre este caso</summary><div class="mt-2 mb-4 max-w-measure [&_p]:mb-2 desk:hidden desk:group-open/d:block desk:absolute desk:top-[calc(100%+4px)] desk:z-20 desk:m-0 desk:w-[max(100%,380px)] desk:max-w-none desk:rounded-panel desk:border desk:border-line-strong desk:bg-surface-2 desk:p-3 desk:text-[13px] desk:leading-[1.45] desk:shadow-[0_16px_40px_rgba(0,0,0,.55)] desk:[&_p]:mb-1.5 desk:[&_p]:text-[13px] desk:[&_p:last-child]:mb-0 desk:left-0">
   <p>Son pacientes reales del conjunto de prueba, elegidos porque el modelo los clasificó bien: no muestran sus errores.</p>
-  <div id="caso-txt" class="caso-txt" aria-live="polite">
+  <div id="caso-txt" class="min-h-px [&>p]:rounded-panel [&>p]:border [&>p]:border-line [&>p]:bg-surface [&>p]:p-4 [&>p]:text-[.95rem] desk:[&>p]:rounded-none desk:[&>p]:border-0 desk:[&>p]:bg-transparent desk:[&>p]:p-0 desk:[&>p]:text-[13px]" aria-live="polite">
     <p data-banda="alta" hidden>Mujer de 51 años, dolor de pecho «asintomático», angina durante el ejercicio y frecuencia máxima de 127 lpm. Ruta: ST ascendente, luego dolor asintomático, luego depresión del ST de 1,5 (por encima del corte de 0,45) y frecuencia máxima ≤ 132,5. Llega a una hoja de 13 pacientes de entrenamiento, todos enfermos: probabilidad 100 %. El colesterol no estaba medido y no interviene en esta ruta.</p>
     <p data-banda="media" hidden>Hombre de 58 años que sigue la misma ruta que el caso 1 (ST ascendente, dolor asintomático, depresión del ST de 0,5, por encima de 0,45), pero con una frecuencia máxima de 138 lpm, por encima del corte de 132,5. Termina en otra hoja: 20 pacientes de entrenamiento, 60 % enfermos. Muestra lo cerca de los cortes que pueden estar los casos reales: un cambio pequeño puede cambiar la banda.</p>
     <p data-banda="baja" hidden>Mujer de 54 años con dolor de pecho atípico y ST ascendente. Ruta: no es dolor asintomático, edad ≤ 56,5 y frecuencia máxima de 140 lpm (por encima del corte de 127,5). Llega a una hoja de 141 pacientes de entrenamiento, ninguno enfermo: probabilidad 0 %. Aun así, esto no descarta enfermedad: el modelo no sirve para descartar (ver fase 4).</p>
   </div>
-  </div></details><a class="g-link" href="#guia">¿Qué significa cada dato?</a></div>
-  <form id="f" class="wide form" autocomplete="off" novalidate>
-    <div class="campo"><label for="Age">Edad (años)</label><input id="Age" name="Age" type="number" inputmode="numeric" min="18" max="100" step="1" required aria-describedby="ay-Age err-Age"><span class="ayuda" id="ay-Age">Rango: 18–100</span><span class="err" id="err-Age"></span></div>
-    <div class="campo"><label for="Sex">Sexo</label><select id="Sex" name="Sex" required aria-describedby="err-Sex"><option value="">Seleccionar…</option><option value="M">Masculino</option><option value="F">Femenino</option></select><span class="err" id="err-Sex"></span></div>
-    <div class="campo"><label for="ChestPainType">Tipo de dolor de pecho</label><select id="ChestPainType" name="ChestPainType" required aria-describedby="err-ChestPainType"><option value="">Seleccionar…</option><option value="TA">Angina típica</option><option value="ATA">Angina atípica</option><option value="NAP">Dolor no anginoso</option><option value="ASY">Asintomático</option></select><span class="err" id="err-ChestPainType"></span></div>
-    <div class="campo"><label for="RestingBP">PA sistólica (mm Hg)</label><input id="RestingBP" name="RestingBP" type="number" inputmode="numeric" min="70" max="250" step="1" required aria-describedby="ay-RestingBP err-RestingBP"><span class="ayuda" id="ay-RestingBP">Rango: 70–250</span><span class="err" id="err-RestingBP"></span></div>
-    <div class="campo full"><label for="Cholesterol">Colesterol (mg/dL)</label><div class="fila-chol"><input id="Cholesterol" name="Cholesterol" type="number" inputmode="numeric" min="85" max="650" step="1" required aria-describedby="ay-Cholesterol err-Cholesterol"><label class="chk"><input type="checkbox" id="chol-na"> No medido</label></div><span class="ayuda" id="ay-Cholesterol">Rango: 85–650 · si no se midió, usa la mediana</span><span class="err" id="err-Cholesterol"></span></div>
-    <div class="campo"><label for="FastingBS">Glucemia en ayunas</label><select id="FastingBS" name="FastingBS" required aria-describedby="err-FastingBS"><option value="">Seleccionar…</option><option value="0">≤ 120 mg/dL</option><option value="1">&gt; 120 mg/dL</option></select><span class="err" id="err-FastingBS"></span></div>
-    <div class="campo"><label for="RestingECG">ECG en reposo</label><select id="RestingECG" name="RestingECG" required aria-describedby="err-RestingECG"><option value="">Seleccionar…</option><option value="Normal">Normal</option><option value="ST">Anomalía ST-T</option><option value="LVH">Hipertrofia VI</option></select><span class="err" id="err-RestingECG"></span></div>
-    <div class="campo"><label for="MaxHR">FC máxima (lpm)</label><input id="MaxHR" name="MaxHR" type="number" inputmode="numeric" min="60" max="220" step="1" required aria-describedby="ay-MaxHR err-MaxHR"><span class="ayuda" id="ay-MaxHR">Rango: 60–220</span><span class="err" id="err-MaxHR"></span></div>
-    <div class="campo"><label for="ExerciseAngina">Angina con ejercicio</label><select id="ExerciseAngina" name="ExerciseAngina" required aria-describedby="err-ExerciseAngina"><option value="">Seleccionar…</option><option value="N">No</option><option value="Y">Sí</option></select><span class="err" id="err-ExerciseAngina"></span></div>
-    <div class="campo"><label for="Oldpeak">Depresión ST (valor)</label><input id="Oldpeak" name="Oldpeak" type="number" inputmode="decimal" min="-3" max="7" step="0.1" required aria-describedby="ay-Oldpeak err-Oldpeak"><span class="ayuda" id="ay-Oldpeak">Rango: −3 a 7</span><span class="err" id="err-Oldpeak"></span></div>
-    <div class="campo"><label for="ST_Slope">Pendiente del ST</label><select id="ST_Slope" name="ST_Slope" required aria-describedby="err-ST_Slope"><option value="">Seleccionar…</option><option value="Up">Ascendente</option><option value="Flat">Plana</option><option value="Down">Descendente</option></select><span class="err" id="err-ST_Slope"></span></div>
-    <div class="campo accion full"><button type="submit" id="pred-btn" class="primario">Predecir</button><button type="button" id="limpiar">Limpiar</button><span class="atajo">Enter = enviar</span></div>
+  </div></details><a class="text-[12px] text-muted desk:basis-full desk:leading-3" href="#guia">¿Qué significa cada dato?</a></div>
+  <form id="f" class="mb-4 grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-x-6 gap-y-4 desk:mb-(--gy) desk:grid-cols-[repeat(2,minmax(0,1fr))] desk:gap-x-2.5 desk:gap-y-[3px]" autocomplete="off" novalidate>
+    <div class="group/c flex min-w-0 flex-col gap-1 desk:gap-0.5"><label for="Age" class="text-[.92rem] font-medium desk:text-[13px] desk:leading-[1.15]">Edad (años)</label><input id="Age" name="Age" type="number" class="ctl" inputmode="numeric" min="18" max="100" step="1" required aria-describedby="ay-Age err-Age"><span class="text-xs leading-[1.3] text-muted group-has-[.err:not(:empty)]/c:hidden" id="ay-Age">Rango: 18–100</span><span class="err text-[.85rem] leading-[1.3] font-medium text-alta empty:hidden desk:text-[12px]" id="err-Age"></span></div>
+    <div class="group/c flex min-w-0 flex-col gap-1 desk:gap-0.5"><label for="Sex" class="text-[.92rem] font-medium desk:text-[13px] desk:leading-[1.15]">Sexo</label><select id="Sex" name="Sex" class="ctl" required aria-describedby="err-Sex"><option value="">Seleccionar…</option><option value="M">Masculino</option><option value="F">Femenino</option></select><span class="err text-[.85rem] leading-[1.3] font-medium text-alta empty:hidden desk:text-[12px]" id="err-Sex"></span></div>
+    <div class="group/c flex min-w-0 flex-col gap-1 desk:gap-0.5"><label for="ChestPainType" class="text-[.92rem] font-medium desk:text-[13px] desk:leading-[1.15]">Tipo de dolor de pecho</label><select id="ChestPainType" name="ChestPainType" class="ctl" required aria-describedby="err-ChestPainType"><option value="">Seleccionar…</option><option value="TA">Angina típica</option><option value="ATA">Angina atípica</option><option value="NAP">Dolor no anginoso</option><option value="ASY">Asintomático</option></select><span class="err text-[.85rem] leading-[1.3] font-medium text-alta empty:hidden desk:text-[12px]" id="err-ChestPainType"></span></div>
+    <div class="group/c flex min-w-0 flex-col gap-1 desk:gap-0.5"><label for="RestingBP" class="text-[.92rem] font-medium desk:text-[13px] desk:leading-[1.15]">PA sistólica (mm Hg)</label><input id="RestingBP" name="RestingBP" type="number" class="ctl" inputmode="numeric" min="70" max="250" step="1" required aria-describedby="ay-RestingBP err-RestingBP"><span class="text-xs leading-[1.3] text-muted group-has-[.err:not(:empty)]/c:hidden" id="ay-RestingBP">Rango: 70–250</span><span class="err text-[.85rem] leading-[1.3] font-medium text-alta empty:hidden desk:text-[12px]" id="err-RestingBP"></span></div>
+    <div class="group/c flex min-w-0 flex-col gap-1 desk:gap-0.5 col-span-full"><label for="Cholesterol" class="text-[.92rem] font-medium desk:text-[13px] desk:leading-[1.15]">Colesterol (mg/dL)</label><div class="flex items-center gap-4"><input id="Cholesterol" name="Cholesterol" type="number" class="ctl flex-[0_1_9rem]" inputmode="numeric" min="85" max="650" step="1" required aria-describedby="ay-Cholesterol err-Cholesterol"><label class="relative flex items-start gap-2 text-[.92rem] font-normal text-muted max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-2.5 max-sm:after:content-[''] desk:items-center desk:text-[13px] desk:leading-[1.15]"><input type="checkbox" id="chol-na" class="mt-[5px] mr-[3px] mb-[3px] ml-1 accent-text desk:m-0"> No medido</label></div><span class="text-xs leading-[1.3] text-muted group-has-[.err:not(:empty)]/c:hidden" id="ay-Cholesterol">Rango: 85–650 · si no se midió, usa la mediana</span><span class="err text-[.85rem] leading-[1.3] font-medium text-alta empty:hidden desk:text-[12px]" id="err-Cholesterol"></span></div>
+    <div class="group/c flex min-w-0 flex-col gap-1 desk:gap-0.5"><label for="FastingBS" class="text-[.92rem] font-medium desk:text-[13px] desk:leading-[1.15]">Glucemia en ayunas</label><select id="FastingBS" name="FastingBS" class="ctl" required aria-describedby="err-FastingBS"><option value="">Seleccionar…</option><option value="0">≤ 120 mg/dL</option><option value="1">&gt; 120 mg/dL</option></select><span class="err text-[.85rem] leading-[1.3] font-medium text-alta empty:hidden desk:text-[12px]" id="err-FastingBS"></span></div>
+    <div class="group/c flex min-w-0 flex-col gap-1 desk:gap-0.5"><label for="RestingECG" class="text-[.92rem] font-medium desk:text-[13px] desk:leading-[1.15]">ECG en reposo</label><select id="RestingECG" name="RestingECG" class="ctl" required aria-describedby="err-RestingECG"><option value="">Seleccionar…</option><option value="Normal">Normal</option><option value="ST">Anomalía ST-T</option><option value="LVH">Hipertrofia VI</option></select><span class="err text-[.85rem] leading-[1.3] font-medium text-alta empty:hidden desk:text-[12px]" id="err-RestingECG"></span></div>
+    <div class="group/c flex min-w-0 flex-col gap-1 desk:gap-0.5"><label for="MaxHR" class="text-[.92rem] font-medium desk:text-[13px] desk:leading-[1.15]">FC máxima (lpm)</label><input id="MaxHR" name="MaxHR" type="number" class="ctl" inputmode="numeric" min="60" max="220" step="1" required aria-describedby="ay-MaxHR err-MaxHR"><span class="text-xs leading-[1.3] text-muted group-has-[.err:not(:empty)]/c:hidden" id="ay-MaxHR">Rango: 60–220</span><span class="err text-[.85rem] leading-[1.3] font-medium text-alta empty:hidden desk:text-[12px]" id="err-MaxHR"></span></div>
+    <div class="group/c flex min-w-0 flex-col gap-1 desk:gap-0.5"><label for="ExerciseAngina" class="text-[.92rem] font-medium desk:text-[13px] desk:leading-[1.15]">Angina con ejercicio</label><select id="ExerciseAngina" name="ExerciseAngina" class="ctl" required aria-describedby="err-ExerciseAngina"><option value="">Seleccionar…</option><option value="N">No</option><option value="Y">Sí</option></select><span class="err text-[.85rem] leading-[1.3] font-medium text-alta empty:hidden desk:text-[12px]" id="err-ExerciseAngina"></span></div>
+    <div class="group/c flex min-w-0 flex-col gap-1 desk:gap-0.5"><label for="Oldpeak" class="text-[.92rem] font-medium desk:text-[13px] desk:leading-[1.15]">Depresión ST (valor)</label><input id="Oldpeak" name="Oldpeak" type="number" class="ctl" inputmode="decimal" min="-3" max="7" step="0.1" required aria-describedby="ay-Oldpeak err-Oldpeak"><span class="text-xs leading-[1.3] text-muted group-has-[.err:not(:empty)]/c:hidden" id="ay-Oldpeak">Rango: −3 a 7</span><span class="err text-[.85rem] leading-[1.3] font-medium text-alta empty:hidden desk:text-[12px]" id="err-Oldpeak"></span></div>
+    <div class="group/c flex min-w-0 flex-col gap-1 desk:gap-0.5"><label for="ST_Slope" class="text-[.92rem] font-medium desk:text-[13px] desk:leading-[1.15]">Pendiente del ST</label><select id="ST_Slope" name="ST_Slope" class="ctl" required aria-describedby="err-ST_Slope"><option value="">Seleccionar…</option><option value="Up">Ascendente</option><option value="Flat">Plana</option><option value="Down">Descendente</option></select><span class="err text-[.85rem] leading-[1.3] font-medium text-alta empty:hidden desk:text-[12px]" id="err-ST_Slope"></span></div>
+    <div class="col-span-full flex min-w-0 flex-row flex-wrap items-center gap-x-3 gap-y-2 desk:mt-0.5"><button type="submit" id="pred-btn" class="btn btn-primario desk:h-[34px] desk:min-w-0 desk:px-4 desk:py-0">Predecir</button><button type="button" id="limpiar" class="btn desk:h-[34px] desk:min-w-0 desk:px-4 desk:py-0">Limpiar</button><span class="text-[12px] text-muted">Enter = enviar</span></div>
   </form>
-  <p id="msg" class="msg" role="alert" hidden></p>
+  <p id="msg" class="font-medium text-alta desk:text-[13px]" role="alert" hidden></p>
   </div>
 
-  <div class="play-c">
-  <div class="h3row"><h3>Ruta del caso en el árbol</h3><details class="como"><summary>Cómo leer el árbol</summary><div class="tip">
+  <div class="play-c desk:relative">
+  <div class="flex flex-wrap items-baseline justify-between gap-3 desk:mb-px desk:gap-y-0"><h3 class="mt-0 desk:m-0 desk:text-[14px] desk:leading-[1.2]">Ruta del caso en el árbol</h3><details class="group/d"><summary class="group-open/d:border-text inline-flex min-h-7 cursor-pointer list-none items-center gap-2 rounded-ctl border border-line-strong px-3 text-[13px] text-text before:inline-grid before:size-4 before:place-items-center before:rounded-full before:bg-surface-2 before:text-[11px] before:font-semibold before:text-muted before:content-['?'] [&::-webkit-details-marker]:hidden relative max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-2 max-sm:after:content-['']">Cómo leer el árbol</summary><div class="mt-2 mb-4 max-w-measure [&_p]:mb-2 desk:hidden desk:group-open/d:block desk:absolute desk:top-[calc(100%+4px)] desk:z-20 desk:m-0 desk:w-[max(100%,380px)] desk:max-w-none desk:rounded-panel desk:border desk:border-line-strong desk:bg-surface-2 desk:p-3 desk:text-[13px] desk:leading-[1.45] desk:shadow-[0_16px_40px_rgba(0,0,0,.55)] desk:[&_p]:mb-1.5 desk:[&_p]:text-[13px] desk:[&_p:last-child]:mb-0 desk:right-0 desk:left-auto desk:w-[min(560px,60vw)]">
     <p>Cada recuadro con dos líneas es una pregunta: arriba la variable («Pendiente ST»), abajo la condición («= ascendente» o «≤ 132,5»). Si la respuesta es «sí», el paciente sigue por la rama marcada «sí»; si no, por «no».</p>
     <p>Las hojas (recuadros de colores) dan el porcentaje de enfermos entre los pacientes de entrenamiento que llegaron ahí, el número de pacientes (n) y la banda. El recorrido del caso se marca con trazo grueso y borde claro.</p>
     <p>Pasa el cursor por un nodo para ver el nombre técnico de la variable.</p>
   </div></details></div>
-  <div class="arbol-wrap" id="arbol-wrap" tabindex="0" role="group" aria-label="Árbol de decisión (se desplaza horizontalmente)">
-    <p class="vacio" id="arbol-carga">Cargando el árbol…</p>
+  <div class="mt-4 mb-2 overflow-x-auto rounded-panel border border-line bg-surface p-4 [-webkit-overflow-scrolling:touch] [scrollbar-color:var(--color-line-strong)_transparent] desk:relative desk:m-0 desk:mb-1.5 desk:min-h-0 desk:flex-[1_1_0] desk:overflow-visible desk:p-0" id="arbol-wrap" tabindex="0" role="group" aria-label="Árbol de decisión (se desplaza horizontalmente)">
+    <p class="m-0 p-4 text-muted" id="arbol-carga">Cargando el árbol…</p>
   </div>
-  <ul class="leyenda" aria-label="Leyenda de bandas">
-    <li><span class="sw band-alta"></span>Hoja de banda alta</li>
-    <li><span class="sw band-media"></span>Hoja de banda media</li>
-    <li><span class="sw band-baja"></span>Hoja de banda baja</li>
+  <ul class="flex list-none flex-wrap gap-x-6 gap-y-1 p-0 text-[.88rem] text-muted desk:gap-x-3.5 desk:gap-y-0.5 desk:text-[13px]" aria-label="Leyenda de bandas">
+    <li><span class="mr-2 inline-block size-4 rounded-[4px] border align-[-.15rem] desk:mr-1.5 desk:size-3 desk:align-[-1px] border-alta-b bg-alta-t"></span>Hoja de banda alta</li>
+    <li><span class="mr-2 inline-block size-4 rounded-[4px] border align-[-.15rem] desk:mr-1.5 desk:size-3 desk:align-[-1px] border-media-b bg-media-t"></span>Hoja de banda media</li>
+    <li><span class="mr-2 inline-block size-4 rounded-[4px] border align-[-.15rem] desk:mr-1.5 desk:size-3 desk:align-[-1px] border-baja-b bg-baja-t"></span>Hoja de banda baja</li>
   </ul>
   </div>
 
   <div class="play-r">
-  <h3>Resultado</h3>
-  <div id="resultado" class="resultado" aria-live="polite">
-    <p class="vacio" id="res-vacio">Aún no hay predicción.</p>
+  <h3 class="mt-0 desk:mb-[3px] desk:text-[14px] desk:leading-[1.2]">Resultado</h3>
+  <div id="resultado" class="max-w-measure" aria-live="polite">
+    <p class="text-muted" id="res-vacio">Aún no hay predicción.</p>
   </div>
 
-  <ol id="ruta" class="ruta" aria-live="polite" aria-label="Ruta paso a paso"></ol>
+  <ol id="ruta" class="max-w-measure list-decimal pl-6 tabular-nums marker:font-mono marker:text-faint desk:mt-2.5 desk:text-[13px] desk:leading-[1.3]" aria-live="polite" aria-label="Ruta paso a paso"></ol>
 
-  <div id="fb" class="fb" hidden>
-    <p id="fb-q"><strong>¿Fue correcta esta predicción?</strong> Es tu juicio, no una verdad clínica; se guarda aparte y nunca modifica el modelo por sí solo.</p>
-    <div class="botones">
-      <button type="button" id="fb-ok">Correcta</button>
-      <button type="button" id="fb-no">Errada</button>
+  <div id="fb" class="my-6 max-w-measure [&:not([hidden])]:animate-[aparece_200ms_var(--ease-out)_600ms_backwards] motion-reduce:[&:not([hidden])]:animate-fade desk:mt-(--gy) desk:mb-0" hidden>
+    <p id="fb-q" class="desk:mb-1 desk:text-[13px] desk:leading-[1.35]"><strong>¿Fue correcta esta predicción?</strong> Es tu juicio, no una verdad clínica; se guarda aparte y nunca modifica el modelo por sí solo.</p>
+    <div class="mb-4 flex flex-wrap gap-2 desk:mb-1 desk:gap-1.5">
+      <button type="button" id="fb-ok" class="btn desk:px-3.5 desk:py-1 desk:text-[13px] desk:leading-[1.2]">Correcta</button>
+      <button type="button" id="fb-no" class="btn desk:px-3.5 desk:py-1 desk:text-[13px] desk:leading-[1.2]">Errada</button>
     </div>
-    <p id="fb-msg" role="status"></p>
+    <p id="fb-msg" class="desk:mb-1 desk:text-[13px] desk:leading-[1.35]" role="status"></p>
   </div>
 
-  <h3>Respuestas registradas</h3>
-  <div id="stats" class="stats" aria-live="polite"><p class="vacio">Cargando…</p></div>
+  <h3 class="mt-12 desk:hidden">Respuestas registradas</h3>
+  <div id="stats" class="max-w-measure max-sm:overflow-x-auto desk:relative desk:text-[13px]" aria-live="polite"><p class="text-muted">Cargando…</p></div>
 
   </div>
   </div>
-  <aside class="qa" aria-labelledby="qa5-t" aria-describedby="qa5-d" title="El servidor pasa los tres casos de ejemplo por la misma función que usa /api/predict y se verifica que da la probabilidad y la banda guardadas al entrenar. No guarda nada en la base de datos ni consume el límite de solicitudes.">
-    <h3 id="qa5-t">Control de calidad · fase 5</h3>
-    <p id="qa5-d">Los casos de prueba producen en el sitio el mismo resultado que en el entorno de entrenamiento: el servidor pasa los tres casos de ejemplo por la misma función que usa /api/predict y se verifica que da la probabilidad y la banda guardadas al entrenar. No guarda nada en la base de datos ni consume el límite de solicitudes.</p>
-    <ul id="qa-f5"><li class="pend">Verificando…</li></ul>
+  <aside class="qa rounded-panel border border-line bg-surface px-6 py-4 mt-12 desk:m-0 desk:flex desk:flex-wrap desk:items-baseline desk:gap-x-4 desk:gap-y-0.5 desk:rounded-none desk:border-0 desk:bg-transparent desk:p-0" aria-labelledby="qa5-t" aria-describedby="qa5-d" title="El servidor pasa los tres casos de ejemplo por la misma función que usa /api/predict y se verifica que da la probabilidad y la banda guardadas al entrenar. No guarda nada en la base de datos ni consume el límite de solicitudes.">
+    <h3 id="qa5-t" class="mb-2 text-[.95rem] font-medium text-muted desk:m-0 desk:flex-none desk:text-[13px]">Control de calidad · fase 5</h3>
+    <p id="qa5-d" class="mb-3 text-[.9rem] text-muted desk:hidden">Los casos de prueba producen en el sitio el mismo resultado que en el entorno de entrenamiento: el servidor pasa los tres casos de ejemplo por la misma función que usa /api/predict y se verifica que da la probabilidad y la banda guardadas al entrenar. No guarda nada en la base de datos ni consume el límite de solicitudes.</p>
+    <ul id="qa-f5" class="mb-0 list-none p-0 text-[.92rem] desk:mb-(--gy) desk:flex desk:min-w-0 desk:flex-[1_1_0] desk:flex-wrap desk:gap-x-4 desk:text-[13px] desk:[&>li]:mb-0 desk:[&_.ic]:mt-[3px]"><li class="pend mb-1 flex items-start gap-2 text-muted">Verificando…</li></ul>
   </aside>
 </section>
 
 <!-- 7. MONITOREO -->
-<section id="fase-6" class="sec vista" hidden>
-  <div class="hd"><h2 tabindex="-1">Monitoreo</h2><p>Fase 6 de CRISP-ML(Q): monitoreo y mantenimiento.</p></div>
-  <div class="split">
-    <div class="prose">
+<section id="fase-6" class="mx-auto w-(--w) pt-18 max-sm:pt-12" hidden>
+  <div class="mb-8"><h2 tabindex="-1" class="focus:outline-none">Monitoreo</h2><p class="mb-0 max-w-measure text-muted">Fase 6 de CRISP-ML(Q): monitoreo y mantenimiento.</p></div>
+  <div class="mt-0 grid grid-cols-[minmax(0,1fr)] items-start justify-between gap-x-12 gap-y-8 min-[1001px]:grid-cols-[minmax(0,70ch)_minmax(18rem,26rem)]">
+    <div class="max-w-measure [&>:last-child]:mb-0">
       <h3>Qué cambiaría con el tiempo</h3>
       <p>Un modelo entrenado con datos históricos pierde vigencia si cambian los pacientes (edad, sexo, perfil de riesgo), los instrumentos de medición o los criterios clínicos. Hay que vigilar que los datos de entrada se parezcan a los de entrenamiento y que las respuestas de los usuarios no empeoren.</p>
-      <h3>Señal de reentrenamiento</h3>
+      <h3 class="mt-12">Señal de reentrenamiento</h3>
       <p>Si hay al menos 30 respuestas de feedback y el recall calculado con ellas cae por debajo de 0,80, la señal se activa. El flujo es: <code>export_feedback.py</code> genera un CSV aparte, <code>retrain.py</code> entrena un modelo nuevo con los datos originales más ese feedback, lo evalúa en el conjunto de prueba original y solo lo promueve si mejora el recall sin empeorar precisión, F1, exactitud ni AUC; después hay que reiniciar el servicio para que la API cargue la versión nueva. Se excluyen del feedback las filas idénticas a alguna del conjunto de prueba, para no contaminar la evaluación.</p>
     </div>
-    <div class="side">
+    <div class="[&>:last-child]:mb-0">
       <h3>Estado actual de la señal</h3>
-      <div id="senal" class="senal" aria-live="polite"><p class="vacio">Cargando…</p></div>
+      <div id="senal" class="max-w-measure" aria-live="polite"><p class="text-muted">Cargando…</p></div>
     </div>
   </div>
 
-  <div class="duo bloque">
-    <div class="prose">
+  <div class="mt-12 grid grid-cols-[repeat(auto-fit,minmax(min(100%,45ch),1fr))] items-start gap-x-12 gap-y-8">
+    <div class="max-w-measure [&>:last-child]:mb-0">
       <h3>El caso de la altura en Bolivia</h3>
       <p>El modelo se entrenó con pacientes de Europa y EE. UU., a baja altura. En La Paz (~3.600–3.650 m) la fisiología de referencia es otra:</p>
-      <ul class="prosa">
+      <ul class="list-disc pl-6 marker:text-faint [&>li]:mb-3">
         <li><strong>Saturación de oxígeno (SpO2).</strong> A nivel del mar lo habitual es 95–100 % (referencia general, no de las fuentes citadas). En La Paz, en 100 universitarios de 20 a 34 años a 3.700–4.000 m, el promedio fue 89,9 % en hombres (84–95) y 91,0 % en mujeres (84–96); FC en reposo 77 y presión sistólica 114 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7542971/">estudio en PMC</a>; es una muestra joven, no una referencia normativa). La relación entre SpO2, altitud y edad está en <a href="https://doi.org/10.1136/thoraxjnl-2017-210598">Rojas-Camayo et al., Thorax 2018</a>.</li>
         <li><strong>Hemoglobina.</strong> Es más alta en altura: el ajuste clásico de la OMS/CDC suma +1,9 g/dL a 3.000 m y +3,5 g/dL a 4.000 m (<a href="https://cran.r-project.org/web/packages/micronutr/vignettes/haemoglobinaemia.html">referencia</a>); la guía OMS 2024 cambia la fórmula y no se verificó.</li>
         <li><strong>Presión arterial.</strong> En Perú (DHS 2016–2019) la hipertensión es menos prevalente en altura (aPR 0,89) (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11014732">estudio</a>).</li>
@@ -644,9 +644,9 @@ CAT = ["Sex", "ChestPainType", "RestingECG", "ExerciseAngina", "ST_Slope"]</code
       </ul>
       <p>El modelo no usa SpO2 ni hemoglobina; la preocupación es que las variables que sí usa (frecuencia máxima, presión arterial) se distribuyen distinto en esa población, y los cortes del árbol (por ejemplo 132,5 lpm) pueden no ser los adecuados.</p>
     </div>
-    <div class="prose">
+    <div class="max-w-measure [&>:last-child]:mb-0">
       <h3>Riesgos éticos y de mal uso</h3>
-      <ul class="prosa">
+      <ul class="list-disc pl-6 marker:text-faint [&>li]:mb-3">
         <li><strong>No es un diagnóstico.</strong> No reemplaza la evaluación médica ni debe usarse como único criterio.</li>
         <li><strong>Falsos negativos.</strong> En el test, 18 de 102 pacientes enfermos (≈ 18 %) fueron clasificados como sanos; una banda «baja» no descarta enfermedad.</li>
         <li><strong>Sesgo poblacional.</strong> 79 % hombres, Europa y EE. UU., baja altura: el desempeño en mujeres y en poblaciones andinas es desconocido y puede ser peor.</li>
@@ -654,18 +654,18 @@ CAT = ["Sex", "ChestPainType", "RestingECG", "ExerciseAngina", "ST_Slope"]</code
       </ul>
     </div>
   </div>
-  <aside class="qa" aria-labelledby="qa6-t" aria-describedby="qa6-d">
-    <h3 id="qa6-t">Control de calidad · fase 6</h3>
-    <p id="qa6-d">Se definió el indicador que se vigila (recall calculado con el feedback) y el valor a partir del cual se reentrena (menos de 0,80 con al menos 30 respuestas); el servicio lo calcula en vivo.</p>
-    <ul id="qa-f6"><li class="pend">Verificando…</li></ul>
+  <aside class="qa rounded-panel border border-line bg-surface px-6 py-4 mt-12" aria-labelledby="qa6-t" aria-describedby="qa6-d">
+    <h3 id="qa6-t" class="mb-2 text-[.95rem] font-medium text-muted">Control de calidad · fase 6</h3>
+    <p id="qa6-d" class="mb-3 text-[.9rem] text-muted">Se definió el indicador que se vigila (recall calculado con el feedback) y el valor a partir del cual se reentrena (menos de 0,80 con al menos 30 respuestas); el servicio lo calcula en vivo.</p>
+    <ul id="qa-f6" class="mb-0 list-none p-0 text-[.92rem]"><li class="pend mb-1 flex items-start gap-2 text-muted">Verificando…</li></ul>
   </aside>
 </section>
 </main>
-<footer class="bar">
-  <div class="bar-in">
-    <button type="button" id="prev" title="Fase anterior (tecla ←)"><span aria-hidden="true">←</span> Anterior</button>
-    <p class="fuentes">Fuentes: <a href="https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction">Kaggle (Soriano, 2021)</a> · <a href="https://archive.ics.uci.edu/dataset/45/heart+disease">UCI Heart Disease</a> · <a href="https://doi.org/10.1016/0002-9149(89)90524-9">Detrano et al., 1989</a>. Licencia: <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a> (base de datos), contenidos © autores originales.</p>
-    <button type="button" id="next" class="primario" title="Fase siguiente (tecla →)">Siguiente <span aria-hidden="true">→</span></button>
+<footer class="bar mt-12 border-t border-line desk:group-data-[v=fase-5]/body:mt-0">
+  <div class="mx-auto grid w-(--w) grid-cols-2 items-center gap-x-6 gap-y-3 py-6 min-[721px]:grid-cols-[auto_minmax(0,1fr)_auto] desk:group-data-[v=fase-5]/body:gap-(--gx) desk:group-data-[v=fase-5]/body:py-[3px]">
+    <button type="button" id="prev" class="btn min-w-32 desk:group-data-[v=fase-5]/body:min-h-[30px] desk:group-data-[v=fase-5]/body:min-w-0 desk:group-data-[v=fase-5]/body:px-4 desk:group-data-[v=fase-5]/body:py-0.5 desk:group-data-[v=fase-5]/body:text-[14px]" title="Fase anterior (tecla ←)"><span aria-hidden="true">←</span> Anterior</button>
+    <p class="col-span-full row-start-2 mb-0 text-[13px] leading-normal text-muted min-[721px]:col-auto min-[721px]:row-auto desk:group-data-[v=fase-5]/body:truncate">Fuentes: <a href="https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction">Kaggle (Soriano, 2021)</a> · <a href="https://archive.ics.uci.edu/dataset/45/heart+disease">UCI Heart Disease</a> · <a href="https://doi.org/10.1016/0002-9149(89)90524-9">Detrano et al., 1989</a>. Licencia: <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a> (base de datos), contenidos © autores originales.</p>
+    <button type="button" id="next" class="btn btn-primario justify-self-end min-w-32 desk:group-data-[v=fase-5]/body:min-h-[30px] desk:group-data-[v=fase-5]/body:min-w-0 desk:group-data-[v=fase-5]/body:px-4 desk:group-data-[v=fase-5]/body:py-0.5 desk:group-data-[v=fase-5]/body:text-[14px] min-[721px]:justify-self-auto" title="Fase siguiente (tecla →)">Siguiente <span aria-hidden="true">→</span></button>
   </div>
 </footer>
 </body>

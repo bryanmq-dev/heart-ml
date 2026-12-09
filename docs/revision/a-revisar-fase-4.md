@@ -3,7 +3,7 @@
 > Es el sitio que documenta las 6 fases de CRISP-ML(Q); la fase 5 es el playground.
 
 ## Qué se hizo
-- `static/index.html`, `styles.css`, `app.js` sin frameworks ni CDNs, servidos por la misma app.
+- `static/index.html`, `app.js` y estilos en Tailwind CSS v4 compilados a `static/app.css` (build local, sin CDNs), servidos por la misma app.
 - SPA con una vista por fase (Inicio + F1–F6), stepper clicable con ✓/✗ por QA, botones Anterior/Siguiente, `#fase-N` en la URL, flechas ← →.
 - Aviso «Apoyo a la decisión» fijo en todas las vistas.
 - Fase 5 (playground): casos precargados + formulario a la izquierda; árbol SVG horizontal a la derecha con la ruta iluminada nodo a nodo desde el stream SSE; lista de pasos en texto; resultado con banda/recomendación; Correcta/Errada y contador.

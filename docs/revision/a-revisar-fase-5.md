@@ -26,3 +26,4 @@
 
 ## Cambios posteriores que afectan a esta fase
 - Etapa 6: en Docker, export y retrain se ejecutan con `docker compose run --rm web python …` y luego `docker compose restart web`.
+- Estilos migrados de CSS puro a Tailwind CSS v4 (CLI con build real; `static/app.css` se genera y no se versiona). Mismo diseño: el F5 sigue sin scroll en ≥ 1280×700 y el árbol no cambia de geometría. Cambios menores: los campos numéricos inválidos ahora también se marcan en rojo, y las marcas ✓/✗ de los controles de calidad quedan alineadas con la primera línea de texto.

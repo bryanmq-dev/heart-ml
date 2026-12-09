@@ -46,4 +46,4 @@ def test_cifras_de_cada_grupo():
 
 
 def test_cada_variable_tiene_su_barra_en_el_html():
-    assert set(re.findall(r'<ul class="g-bars" data-var="(\w+)"', HTML)) == set(REGLAS)
+    assert set(re.findall(r'<ul class="g-bars[^"]*" data-var="(\w+)"', HTML)) == set(REGLAS)

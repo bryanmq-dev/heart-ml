@@ -7,3 +7,5 @@ tests
 docs
 .claude
 *.png
+node_modules
+static/app.css

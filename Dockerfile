@@ -1,3 +1,12 @@
+# Etapa 1: compila el CSS (Tailwind). Node no llega a la imagen final.
+FROM node:22-slim AS css
+WORKDIR /build
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY static/src static/src
+COPY static/index.html static/app.js static/
+RUN npm run build:css
+
 FROM python:3.14-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
@@ -5,6 +14,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py train.py retrain.py export_feedback.py ./
 COPY static/ static/
+RUN rm -rf static/src  # la fuente del CSS no se sirve en producción
+COPY --from=css /build/static/app.css static/app.css
 COPY models/ models/
 COPY data/raw/ data/raw/
 # uid 1000 = usuario habitual del VPS, para que coincida con los volumenes montados

@@ -1,0 +1,13 @@
+{
+  "name": "heart-ml-static",
+  "private": true,
+  "description": "Solo compila el CSS del frontend estático (Tailwind). La app corre en Python.",
+  "scripts": {
+    "build:css": "tailwindcss -i static/src/app.css -o static/app.css --minify",
+    "dev:css": "tailwindcss -i static/src/app.css -o static/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

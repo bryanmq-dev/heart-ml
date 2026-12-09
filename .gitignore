@@ -4,3 +4,5 @@ data/feedback.db
 data/feedback_dataset.csv
 .pytest_cache/
 .claude/
+node_modules/
+static/app.css

@@ -12,7 +12,8 @@ Clasificador de presencia de enfermedad cardíaca (dataset Heart Failure Predict
 | `train.py` | Entrenamiento y evaluación (genera `models/model_v1.*`) |
 | `retrain.py` | Reentrenamiento con el dataset original + feedback exportado |
 | `export_feedback.py` | Exporta el feedback de SQLite a `data/feedback_dataset.csv` |
-| `static/` | Interfaz web (HTML, JS, CSS) |
+| `static/` | Interfaz web: `index.html`, `app.js` y los estilos en Tailwind (`src/app.css` → `app.css`, generado) |
+| `package.json` | Solo compila el CSS (Tailwind v4); la app corre en Python |
 | `models/` | Modelos versionados (`model_vN.joblib/json`) y `active_model` |
 | `data/raw/heart.csv` | Dataset original (nunca se mezcla con el feedback) |
 | `tests/` | pytest |
@@ -28,7 +29,19 @@ pytest
 uvicorn app:app --port 8000
 ```
 
-Abrir http://127.0.0.1:8000.
+Abrir http://127.0.0.1:8000. El CSS se compila aparte (ver «Desarrollo del frontend»): sin `static/app.css` la página sale sin estilos.
+
+## Desarrollo del frontend
+
+Los estilos son clases de Tailwind CSS v4 en `static/index.html` y `static/app.js`; `static/src/app.css` define los tokens (colores, tipografías, easings) y los pocos estilos que no caben en utilidades (árbol SVG, transiciones entre vistas, bloque de código). `static/app.css` se genera y no se versiona.
+
+```bash
+npm install            # una vez (Node 22+)
+npm run dev:css        # terminal 1: recompila al guardar
+uvicorn app:app --reload --port 8000   # terminal 2
+```
+
+`npm run build:css` compila una vez, minificado. No hace falta hacerlo para Docker: el `Dockerfile` compila el CSS en una etapa con Node y la imagen final solo lleva Python.
 
 ## Endpoints
 
