@@ -78,6 +78,306 @@
     </table>
     <p class="nota">La expansión de los códigos es la estándar de UCI; no se confirmó en la fuente primaria de Kaggle. El umbral de glucosa (&gt; 120 mg/dL) es el de la ficha de Kaggle; esa ficha no indica unidad para Oldpeak.</p>
   </div>
+
+  <div class="bloque wide guia">
+    <h3 id="guia">Guía para no médicos: qué mide cada dato</h3>
+    <p class="g-intro">Si no eres del área de salud, esta guía explica cada dato con palabras simples y muestra qué pasó en estos 918 pacientes: qué porcentaje de cada grupo tenía enfermedad coronaria. Ojo: son pacientes que ya habían sido enviados a estudios del corazón, así que los porcentajes describen a ese grupo, no a la población general; y que dos cosas aparezcan juntas no significa que una cause la otra. Las referencias clínicas son orientativas.</p>
+    <p class="g-ley"><span class="g-k"><i class="g-kb"></i> barra: % con enfermedad coronaria</span><span class="g-k"><i class="g-kr"></i> zona gris: media global, 55 %</span></p>
+    <div class="g-lista">
+      <article class="g-item" aria-labelledby="g-Age">
+        <div class="g-txt"><h4 id="g-Age">Edad <span class="g-tec">Age</span></h4><p>Años del paciente. El riesgo de enfermedad coronaria aumenta con la edad.</p></div>
+        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="Age" aria-label="Porcentaje con enfermedad coronaria según edad"></ul></div>
+      </article>
+      <article class="g-item" aria-labelledby="g-Sex">
+        <div class="g-txt"><h4 id="g-Sex">Sexo <span class="g-tec">Sex</span></h4><p>Hombre o mujer. En este conjunto hay muchos más hombres (79 %), lo que es un sesgo de los datos.</p></div>
+        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="Sex" aria-label="Porcentaje con enfermedad coronaria según sexo"></ul></div>
+      </article>
+      <article class="g-item" aria-labelledby="g-ChestPainType">
+        <div class="g-txt"><h4 id="g-ChestPainType">Tipo de dolor de pecho <span class="g-tec">ChestPainType</span></h4><p>Cómo describe el paciente su dolor. <em>Angina típica</em>: opresión en el pecho al hacer esfuerzo que cede con reposo. <em>Atípica</em>: cumple solo parte de eso. <em>No anginoso</em>: dolor que no parece venir del corazón. <em>Asintomático</em>: no refiere dolor de pecho. Llama la atención que el grupo asintomático tenga más enfermedad: en estos estudios eran pacientes enviados por otros motivos, y la enfermedad coronaria puede no doler.</p></div>
+        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="ChestPainType" aria-label="Porcentaje con enfermedad coronaria según tipo de dolor de pecho"></ul></div>
+      </article>
+      <article class="g-item" aria-labelledby="g-RestingBP">
+        <div class="g-txt"><h4 id="g-RestingBP">Presión arterial en reposo <span class="g-tec">RestingBP</span></h4><p>La presión sistólica (el número alto), en mm Hg, medida en reposo. Como referencia general, menos de 120 se considera normal y 140 o más, presión alta.</p><p class="g-nota">Aquí la diferencia es pequeña.</p></div>
+        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="RestingBP" aria-label="Porcentaje con enfermedad coronaria según presión arterial en reposo"></ul></div>
+      </article>
+      <article class="g-item" aria-labelledby="g-Cholesterol">
+        <div class="g-txt"><h4 id="g-Cholesterol">Colesterol <span class="g-tec">Cholesterol</span></h4><p>Colesterol total en sangre, en mg/dL. Como referencia, menos de 200 se considera deseable y 240 o más, alto. En 172 pacientes no se midió (venía como 0).</p><p class="g-nota">El grupo «no medido» tiene mucha enfermedad porque la mayoría proviene de una sola de las bases originales (la suiza, según la documentación de UCI): por eso el modelo no usa «no medido» como pista (fase 2).</p></div>
+        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="Cholesterol" aria-label="Porcentaje con enfermedad coronaria según colesterol"></ul></div>
+      </article>
+      <article class="g-item" aria-labelledby="g-FastingBS">
+        <div class="g-txt"><h4 id="g-FastingBS">Glucosa en ayunas <span class="g-tec">FastingBS</span></h4><p>Si el azúcar en sangre en ayunas superaba 120 mg/dL, una señal de posible diabetes, que daña los vasos sanguíneos.</p></div>
+        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="FastingBS" aria-label="Porcentaje con enfermedad coronaria según glucosa en ayunas"></ul></div>
+      </article>
+      <article class="g-item" aria-labelledby="g-RestingECG">
+        <div class="g-txt"><h4 id="g-RestingECG">Electrocardiograma en reposo <span class="g-tec">RestingECG</span></h4><p>Registro eléctrico del corazón en reposo. <em>Normal</em>; <em>ST</em>: alteraciones en una parte del trazado que pueden indicar falta de oxígeno; <em>LVH</em>: signos de que la pared del ventrículo izquierdo está engrosada, a menudo por presión alta mantenida.</p></div>
+        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="RestingECG" aria-label="Porcentaje con enfermedad coronaria según electrocardiograma en reposo"></ul></div>
+      </article>
+      <article class="g-item" aria-labelledby="g-MaxHR">
+        <div class="g-txt"><h4 id="g-MaxHR">Frecuencia cardíaca máxima <span class="g-tec">MaxHR</span></h4><p>Las pulsaciones por minuto más altas alcanzadas en una prueba de esfuerzo (caminar o pedalear con monitor). Como referencia aproximada, el máximo esperable es 220 menos la edad; un corazón con problemas suele no llegar tan alto.</p></div>
+        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="MaxHR" aria-label="Porcentaje con enfermedad coronaria según frecuencia cardíaca máxima"></ul></div>
+      </article>
+      <article class="g-item" aria-labelledby="g-ExerciseAngina">
+        <div class="g-txt"><h4 id="g-ExerciseAngina">Angina con el ejercicio <span class="g-tec">ExerciseAngina</span></h4><p>Si apareció dolor de pecho durante la prueba de esfuerzo.</p></div>
+        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="ExerciseAngina" aria-label="Porcentaje con enfermedad coronaria según angina con el ejercicio"></ul></div>
+      </article>
+      <article class="g-item" aria-labelledby="g-Oldpeak">
+        <div class="g-txt"><h4 id="g-Oldpeak">Descenso del ST <span class="g-tec">Oldpeak</span></h4><p>Cuánto baja una parte del trazado del electrocardiograma (el segmento ST) con el esfuerzo respecto al reposo. Un descenso mayor sugiere que el corazón recibe menos oxígeno del que necesita.</p></div>
+        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="Oldpeak" aria-label="Porcentaje con enfermedad coronaria según descenso del st"></ul></div>
+      </article>
+      <article class="g-item" aria-labelledby="g-ST_Slope">
+        <div class="g-txt"><h4 id="g-ST_Slope">Pendiente del ST <span class="g-tec">ST_Slope</span></h4><p>La forma de ese segmento en el pico del esfuerzo. <em>Ascendente</em> suele ser la respuesta normal; <em>plana</em> o <em>descendente</em> se asocian a falta de oxígeno en el corazón.</p></div>
+        <div class="g-dat"><p class="g-tit">En estos datos</p><ul class="g-bars" data-var="ST_Slope" aria-label="Porcentaje con enfermedad coronaria según pendiente del st"></ul></div>
+      </article>
+    </div>
+    <p class="g-fin">Ninguna variable decide sola: el árbol de la fase 5 combina varias, y aun así se equivoca en 1 de cada 5 enfermos (fase 4).</p>
+    <script type="application/json" id="guia-datos">{
+ "media": 55,
+ "variables": {
+  "Age": {
+   "grupos": [
+    {
+     "etiqueta": "<45",
+     "regla": "Age < 45",
+     "n": 178,
+     "pct": 33
+    },
+    {
+     "etiqueta": "45–54",
+     "regla": "Age entre 45 y 54",
+     "n": 293,
+     "pct": 47
+    },
+    {
+     "etiqueta": "55–64",
+     "regla": "Age entre 55 y 64",
+     "n": 344,
+     "pct": 69
+    },
+    {
+     "etiqueta": "65+",
+     "regla": "Age ≥ 65",
+     "n": 103,
+     "pct": 70
+    }
+   ]
+  },
+  "Sex": {
+   "grupos": [
+    {
+     "etiqueta": "Hombres",
+     "regla": "Sex = M",
+     "n": 725,
+     "pct": 63
+    },
+    {
+     "etiqueta": "Mujeres",
+     "regla": "Sex = F",
+     "n": 193,
+     "pct": 26
+    }
+   ]
+  },
+  "ChestPainType": {
+   "grupos": [
+    {
+     "etiqueta": "Asintomático",
+     "regla": "ChestPainType = ASY",
+     "n": 496,
+     "pct": 79
+    },
+    {
+     "etiqueta": "Típica",
+     "regla": "ChestPainType = TA",
+     "n": 46,
+     "pct": 43
+    },
+    {
+     "etiqueta": "No anginoso",
+     "regla": "ChestPainType = NAP",
+     "n": 203,
+     "pct": 35
+    },
+    {
+     "etiqueta": "Atípica",
+     "regla": "ChestPainType = ATA",
+     "n": 173,
+     "pct": 14
+    }
+   ]
+  },
+  "RestingBP": {
+   "grupos": [
+    {
+     "etiqueta": "<120",
+     "regla": "RestingBP < 120",
+     "n": 160,
+     "pct": 54
+    },
+    {
+     "etiqueta": "120–139",
+     "regla": "RestingBP entre 120 y 139",
+     "n": 430,
+     "pct": 50
+    },
+    {
+     "etiqueta": "140+",
+     "regla": "RestingBP ≥ 140",
+     "n": 327,
+     "pct": 63
+    }
+   ]
+  },
+  "Cholesterol": {
+   "grupos": [
+    {
+     "etiqueta": "<200",
+     "regla": "Cholesterol < 200",
+     "n": 146,
+     "pct": 39
+    },
+    {
+     "etiqueta": "200–239",
+     "regla": "Cholesterol entre 200 y 239",
+     "n": 237,
+     "pct": 46
+    },
+    {
+     "etiqueta": "240+",
+     "regla": "Cholesterol ≥ 240",
+     "n": 363,
+     "pct": 53
+    },
+    {
+     "etiqueta": "No medido",
+     "regla": "Cholesterol = 0",
+     "n": 172,
+     "pct": 88
+    }
+   ]
+  },
+  "FastingBS": {
+   "grupos": [
+    {
+     "etiqueta": ">120",
+     "regla": "FastingBS = 1",
+     "n": 214,
+     "pct": 79
+    },
+    {
+     "etiqueta": "≤120",
+     "regla": "FastingBS = 0",
+     "n": 704,
+     "pct": 48
+    }
+   ]
+  },
+  "RestingECG": {
+   "grupos": [
+    {
+     "etiqueta": "ST",
+     "regla": "RestingECG = ST",
+     "n": 178,
+     "pct": 66
+    },
+    {
+     "etiqueta": "LVH",
+     "regla": "RestingECG = LVH",
+     "n": 188,
+     "pct": 56
+    },
+    {
+     "etiqueta": "Normal",
+     "regla": "RestingECG = Normal",
+     "n": 552,
+     "pct": 52
+    }
+   ]
+  },
+  "MaxHR": {
+   "grupos": [
+    {
+     "etiqueta": "<120",
+     "regla": "MaxHR < 120",
+     "n": 225,
+     "pct": 79
+    },
+    {
+     "etiqueta": "120–149",
+     "regla": "MaxHR entre 120 y 149",
+     "n": 372,
+     "pct": 61
+    },
+    {
+     "etiqueta": "150+",
+     "regla": "MaxHR ≥ 150",
+     "n": 321,
+     "pct": 32
+    }
+   ]
+  },
+  "ExerciseAngina": {
+   "grupos": [
+    {
+     "etiqueta": "Sí",
+     "regla": "ExerciseAngina = Y",
+     "n": 371,
+     "pct": 85
+    },
+    {
+     "etiqueta": "No",
+     "regla": "ExerciseAngina = N",
+     "n": 547,
+     "pct": 35
+    }
+   ]
+  },
+  "Oldpeak": {
+   "grupos": [
+    {
+     "etiqueta": "≤0",
+     "regla": "Oldpeak ≤ 0",
+     "n": 381,
+     "pct": 35
+    },
+    {
+     "etiqueta": "0–1,5",
+     "regla": "Oldpeak > 0 y ≤ 1,5",
+     "n": 315,
+     "pct": 60
+    },
+    {
+     "etiqueta": ">1,5",
+     "regla": "Oldpeak > 1,5",
+     "n": 222,
+     "pct": 84
+    }
+   ]
+  },
+  "ST_Slope": {
+   "grupos": [
+    {
+     "etiqueta": "Plana",
+     "regla": "ST_Slope = Flat",
+     "n": 460,
+     "pct": 83
+    },
+    {
+     "etiqueta": "Descendente",
+     "regla": "ST_Slope = Down",
+     "n": 63,
+     "pct": 78
+    },
+    {
+     "etiqueta": "Ascendente",
+     "regla": "ST_Slope = Up",
+     "n": 395,
+     "pct": 20
+    }
+   ]
+  }
+ }
+}</script>
+  </div>
 </section>
 
 <!-- 3. PREPARACIÓN -->
@@ -253,7 +553,7 @@ CAT = ["Sex", "ChestPainType", "RestingECG", "ExerciseAngina", "ST_Slope"]</code
     <p data-banda="media" hidden>Hombre de 58 años que sigue la misma ruta que el caso 1 (ST ascendente, dolor asintomático, depresión del ST de 0,5, por encima de 0,45), pero con una frecuencia máxima de 138 lpm, por encima del corte de 132,5. Termina en otra hoja: 20 pacientes de entrenamiento, 60 % enfermos. Muestra lo cerca de los cortes que pueden estar los casos reales: un cambio pequeño puede cambiar la banda.</p>
     <p data-banda="baja" hidden>Mujer de 54 años con dolor de pecho atípico y ST ascendente. Ruta: no es dolor asintomático, edad ≤ 56,5 y frecuencia máxima de 140 lpm (por encima del corte de 127,5). Llega a una hoja de 141 pacientes de entrenamiento, ninguno enfermo: probabilidad 0 %. Aun así, esto no descarta enfermedad: el modelo no sirve para descartar (ver fase 4).</p>
   </div>
-  </div></details></div>
+  </div></details><a class="g-link" href="#guia">¿Qué significa cada dato?</a></div>
   <form id="f" class="wide form" autocomplete="off" novalidate>
     <div class="campo"><label for="Age">Edad (años)</label><input id="Age" name="Age" type="number" inputmode="numeric" min="18" max="100" step="1" required aria-describedby="ay-Age err-Age"><span class="ayuda" id="ay-Age">Rango: 18–100</span><span class="err" id="err-Age"></span></div>
     <div class="campo"><label for="Sex">Sexo</label><select id="Sex" name="Sex" required aria-describedby="err-Sex"><option value="">Seleccionar…</option><option value="M">Masculino</option><option value="F">Femenino</option></select><span class="err" id="err-Sex"></span></div>

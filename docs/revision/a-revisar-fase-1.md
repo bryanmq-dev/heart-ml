@@ -23,3 +23,4 @@
 ## Cambios posteriores que afectan a esta fase
 - Etapa 2: el criterio NO se cumplió (recall test 0,824). El criterio NO se cambió a posteriori: se mantiene y se declara el incumplimiento.
 - Etapa 3: 2 de los 3 casos precargados (305, 308) tienen colesterol faltante → la decisión de tratar 0 como faltante se ve en el sitio.
+- Guía para no médicos (F1, #guia): cada variable en lenguaje llano + % con enfermedad por grupo calculado del CSV (tests/test_guia.py recalcula cada cifra). Advierte el sesgo de selección (pacientes ya derivados a estudio) y que asociación ≠ causa. El 88 % de enfermos entre «colesterol no medido» respalda no usar el indicador de faltante (fase 2).

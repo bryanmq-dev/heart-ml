@@ -1,11 +1,21 @@
+# Un solo servicio: FastAPI sirve la API (/api/*) y el frontend estático (/).
+# Uso: docker compose up -d --build  →  http://localhost:8000
 services:
   web:
     build: .
+    image: heart-ml:latest
     ports:
-      - "127.0.0.1:8000:8000"
+      # solo localhost: en un VPS el reverse proxy HTTPS es quien llega aquí (ver README)
+      - "127.0.0.1:${PORT:-8000}:8000"
     volumes:
-      - ./models:/app/models
-      - ./data:/app/data
+      # volúmenes con nombre: Docker los crea con el modelo v1 de la imagen y el dueño correcto,
+      # así funciona igual en Linux, macOS y Windows sin chown
+      - models:/app/models
+      - data:/app/data
     environment:
       FEEDBACK_DB: /app/data/feedback.db
     restart: unless-stopped
+
+volumes:
+  models:
+  data:

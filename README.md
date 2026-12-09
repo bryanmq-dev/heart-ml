@@ -51,17 +51,22 @@ Abrir http://127.0.0.1:8000.
 
 El feedback es juicio del usuario, no verdad clínica.
 
-## Despliegue en un VPS
+## Levantarlo con Docker (local o VPS)
+
+Requisito: Docker con Compose v2. Un solo contenedor sirve la API y el frontend.
 
 ```bash
+git clone https://github.com/bryanmq-dev/heart-ml.git
+cd heart-ml
 docker compose up -d --build
 ```
 
-El contenedor corre como uid 1000 y escribe en los volúmenes `./data` y `./models`; en el VPS deben ser de ese uid:
+Abrir http://localhost:8000. Si el puerto 8000 está ocupado: `PORT=8080 docker compose up -d --build`.
 
-```bash
-sudo chown -R 1000:1000 data models
-```
+- El feedback (SQLite) y los modelos viven en volúmenes de Docker (`heart-ml_data`, `heart-ml_models`): sobreviven a reinicios y a `docker compose down`. Para empezar de cero: `docker compose down -v`.
+- El volumen de modelos se llena con el modelo de la imagen solo la primera vez. Si el repo trae un modelo nuevo, hay que recrearlo: `docker compose down && docker volume rm heart-ml_models && docker compose up -d --build`.
+- Actualizar tras un `git pull`: `docker compose up -d --build`.
+- Ver logs: `docker compose logs -f web`. Detener: `docker compose down`.
 
 Reentrenar dentro del contenedor:
 

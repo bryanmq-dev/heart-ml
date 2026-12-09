@@ -66,7 +66,7 @@ function cond(label) {
 const caseVal = (f, v) => f === 'FastingBS' ? (v ? 'sí' : 'no') : typeof v === 'string' ? VAL[v] ?? lab(v) : lab(v);
 
 // medidas en unidades del viewBox; el texto (9) se escala con el SVG y el panel de F5 lo deja en ≥ 10 px
-const T = { PX: 112, DY: 26, PAD: 4, IW: 92, IH: 28, LW: 78, LH: 23 };
+const T = { PX: 112, DY: 24, PAD: 4, IW: 92, IH: 28, LW: 78, LH: 15 };
 
 function drawTree(nodes) {
   let k = 0; // hojas en x consecutivas (in-order); interno en la media de sus hijos
@@ -103,7 +103,7 @@ function drawTree(nodes) {
     g.append(S('rect', { x: cx(n) - hw(n), y: cy(n) - hh(n), width: hw(n) * 2, height: hh(n) * 2, rx: 6 }));
     const tx = (dy, txt, cls) => g.append(S('text', { x: cx(n), y: cy(n) + dy, 'text-anchor': 'middle', class: cls }, txt));
     if (n.is_leaf) {
-      tx(-2, `${es(n.proba * 100)} % · n=${n.samples}`, 'tit'); tx(9, 'banda ' + band, 'sub');
+      tx(3, `${es(n.proba * 100)} % · ${band}`, 'tit'); // una línea: n va en el title
     } else {
       const c = cond(n.label);
       tx(-3, c.v, 'tit'); tx(9, c.c, '');
@@ -440,6 +440,7 @@ function show(i, focus, animateInd) {
   $('#next').disabled = i === VISTAS.length - 1;
   scrollTo({ top: 0, behavior: 'instant' });
   if (focus) $(`#${VISTAS[i]} :is(h1, h2)`).focus({ preventScroll: true });
+  if (location.hash === '#guia' && i === 1) $('#guia').scrollIntoView({ block: 'start' }); // el enlace «¿Qué significa cada dato?» de F5
   document.title = $(`#${VISTAS[i]} :is(h1, h2)`).textContent + ' · Derivación cardiológica';
   const nav = $('.top nav'), cur_a = $('#stepper a[aria-current]');
   const ra = cur_a.getBoundingClientRect(), rn = nav.getBoundingClientRect();
@@ -455,11 +456,11 @@ function instant(i, focus) {
 }
 
 // cambio por clic: direccional; interrumpible porque show() siempre deja un único hidden coherente
-function go(j) {
+function go(j, h = VISTAS[j]) {
   if (j === want || j < 0 || j >= VISTAS.length) { if (j === cur) anims.forEach(a => a.cancel()); return; }
   const fwd = j > want, d = fwd ? 1 : -1;
   want = j;
-  history.pushState(null, '', '#' + VISTAS[j]);
+  history.pushState(null, '', '#' + h);
   anims.forEach(a => a.cancel()); anims = [];
   if (document.startViewTransition) {
     root.classList.remove('vt-fwd', 'vt-back');
@@ -480,14 +481,15 @@ function go(j) {
   }, () => {});
 }
 
-const fromHash = () => Math.max(0, VISTAS.indexOf(location.hash.slice(1)));
+const vistaDe = h => VISTAS.indexOf(h === 'guia' ? 'fase-1' : h); // #guia es una sección de la fase 1
+const fromHash = () => Math.max(0, vistaDe(location.hash.slice(1)));
 addEventListener('hashchange', () => instant(fromHash(), true));
 addEventListener('popstate', () => instant(fromHash(), true));
 document.addEventListener('click', e => { // enlaces internos y stepper
   const a = e.target.closest('a[href^="#"]');
-  const j = a ? VISTAS.indexOf(a.getAttribute('href').slice(1)) : -1;
+  const h = a ? a.getAttribute('href').slice(1) : '', j = vistaDe(h);
   if (j < 0 || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-  e.preventDefault(); go(j);
+  e.preventDefault(); go(j, h);
 });
 $('#prev').addEventListener('click', () => go(want - 1));
 $('#next').addEventListener('click', () => go(want + 1));
@@ -524,6 +526,19 @@ document.querySelectorAll('.code .copiar').forEach(b => {
     $('#copiado').textContent = ok ? 'Código copiado al portapapeles' : 'No se pudo copiar; selecciona el texto y usa Ctrl+C';
     setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('ok'); $('#copiado').textContent = ''; }, 1800);
   });
+});
+
+/* ---------- guía de la fase 1: barras desde el JSON incrustado (#guia-datos) ---------- */
+const GUIA = JSON.parse($('#guia-datos').textContent);
+document.querySelectorAll('.g-bars').forEach(ul => {
+  ul.style.setProperty('--ref', GUIA.media + '%');
+  for (const g of GUIA.variables[ul.dataset.var].grupos) {
+    const bar = el('span', 'g-b'), li = el('li');
+    bar.setAttribute('aria-hidden', 'true'); bar.append(el('i')); bar.firstChild.style.width = g.pct + '%';
+    const v = el('span', 'g-v'); v.append(el('b', '', `${g.pct}\u00a0%`), ` de ${es(g.n)}`);
+    li.append(el('span', 'g-l', g.etiqueta), bar, v);
+    ul.append(li);
+  }
 });
 
 /* ---------- arranque ---------- */

@@ -151,6 +151,34 @@ tr.elegido { background: var(--surface-2); }
 tr.elegido th { font-weight: 600; }
 tr.elegido th::after { content: " (elegido)"; font-weight: 400; font-size: .85em; color: var(--muted); }
 
+/* guía para no médicos (fase 1): texto + barras por ítem, separadores finos */
+#guia { scroll-margin-top: var(--s4); }
+.g-intro { max-width: var(--measure); }
+.g-ley { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); margin: 0 0 var(--s5); font-size: 13px; color: var(--muted); }
+.g-k { display: inline-flex; align-items: center; gap: var(--s2); }
+.g-kb, .g-kr { display: inline-block; width: 22px; height: 8px; border-radius: 2px; }
+.g-kb { background: color-mix(in oklab, var(--alta) 85%, transparent); }
+.g-kr { background: rgba(255, 255, 255, .14); border-right: 1px solid rgba(255, 255, 255, .45); }
+.g-lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--s7); }
+@media (min-width: 1100px) { .g-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.g-item { padding: var(--s5) 0; border-top: 1px solid var(--line); min-width: 0; }
+.g-item h4 { margin: 0 0 var(--s2); font-size: 1.05rem; font-weight: 600; letter-spacing: -.01em; }
+.g-tec { margin-left: var(--s2); font: 400 12px var(--mono); color: var(--muted); }
+.g-txt p { margin: 0 0 var(--s2); max-width: 60ch; }
+.g-txt em { font-style: normal; font-weight: 500; }
+.g-nota { font-size: .88rem; color: var(--muted); }
+.g-tit { margin: var(--s3) 0 var(--s2); font-size: 13px; font-weight: 500; color: var(--muted); }
+.g-bars { list-style: none; padding: 0; margin: 0; max-width: 34rem; }
+.g-bars li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr) 6.2rem; align-items: center; gap: var(--s3); padding: 3px 0; font-size: .9rem; }
+.g-l { color: var(--text); overflow-wrap: anywhere; }
+.g-b { position: relative; height: 14px; }
+.g-b::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--ref); background: rgba(255, 255, 255, .1); border-right: 1px solid rgba(255, 255, 255, .45); }
+.g-b i { position: absolute; left: 0; top: 4px; bottom: 4px; border-radius: 0 3px 3px 0; background: color-mix(in oklab, var(--alta) 85%, transparent); }
+.g-v { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.g-v b { color: var(--text); font-weight: 600; }
+.g-fin { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line-strong); font-weight: 500; max-width: var(--measure); }
+.g-link { font-size: 12px; color: var(--muted); }
+
 /* control de calidad */
 .qa { margin-top: var(--s7); padding: var(--s4) var(--s5); border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-panel); }
 .side .qa { margin-top: var(--s5); }
@@ -386,7 +414,8 @@ html.vt-back::view-transition-new(vista) { animation: vt-in-l 260ms var(--ease-o
   .play-l h3 + .botones, .play-l h3 + form { margin-top: 0; }
   .play-c { position: relative; }
   .play-l > h3:first-child { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); } /* «Casos de ejemplo»: los botones se explican solos */
-  .h3row { margin-bottom: 4px; } .h3row h3 { margin: 0; }
+  .h3row { margin-bottom: 1px; row-gap: 0; } .h3row h3 { margin: 0; }
+  .g-link { line-height: 12px; flex-basis: 100%; }
   .play .botones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: var(--gy); }
   .play .botones button { padding: 4px 6px; font-size: 13px; line-height: 1.2; }
   #fb .botones { display: flex; }
